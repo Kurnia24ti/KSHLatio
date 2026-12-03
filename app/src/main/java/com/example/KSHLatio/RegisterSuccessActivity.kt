@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ksh_latio.R
+import com.example.KSHLatio.ui.auth.LoginActivity
 
 class RegisterSuccessActivity : AppCompatActivity() {
 
@@ -24,8 +25,9 @@ class RegisterSuccessActivity : AppCompatActivity() {
         tvInfo.text = "Selamat $nama!\nAkun Anda ($email) telah berhasil didaftarkan dan tersimpan."
 
         btnKeLogin.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+            val intent = Intent(this, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+            }
             startActivity(intent)
             finish()
         }

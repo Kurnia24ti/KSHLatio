@@ -14,10 +14,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.ksh_latio.R
 import com.example.ksh_latio.databinding.FragmentHomeBinding
-import com.example.KSHLatio.BaseActivity
+import com.example.KSHLatio.ui.pemilik.BaseActivity
 import com.example.KSHLatio.DetailSnackActivity
 import com.example.KSHLatio.data.DummyData
 import com.example.KSHLatio.home.pertemuan_10.TenthActivity
+import com.example.KSHLatio.home.pertemuan_13.NoteFormActivity
 import com.example.KSHLatio.home.pertemuan_2.SecondActivity
 import com.example.KSHLatio.home.pertemuan_3.ThirdActivity
 import com.example.KSHLatio.home.pertemuan_4.FourthActivity
@@ -25,7 +26,6 @@ import com.example.KSHLatio.home.pertemuan_5.FifthActivity
 import com.example.KSHLatio.home.pertemuan_6.SixthActivity
 import com.example.KSHLatio.home.pertemuan_9.NinthActivity
 import com.example.KSHLatio.message.NotifikasiActivity
-import com.example.KSHLatio.message.tutorial.TutorialMessageActivity
 import com.example.KSHLatio.util.addAktivitas
 import com.example.KSHLatio.util.addBigStat
 import com.example.KSHLatio.util.addOpsStat
@@ -94,7 +94,7 @@ class HomeFragment : Fragment() {
                 .show()
         }
 
-        // Navigasi Lab Praktikum (Pertemuan 2 - 11 Modul)
+        // Navigasi Lab Praktikum (Pertemuan 2 - 13 Modul)
         binding.btnToSecond.setOnClickListener {
             startActivity(Intent(requireContext(), SecondActivity::class.java))
         }
@@ -120,8 +120,8 @@ class HomeFragment : Fragment() {
         binding.btnToTenth.setOnClickListener {
             startActivity(Intent(requireContext(), TenthActivity::class.java))
         }
-        binding.btnToOnboarding.setOnClickListener {
-            startActivity(Intent(requireContext(), TutorialMessageActivity::class.java))
+        binding.btnToThirteenth.setOnClickListener {
+            startActivity(Intent(requireContext(), NoteFormActivity::class.java))
         }
 
         binding.tvJumlahAktivitas.text = DummyData.aktivitasTerbaru.size.toString()

@@ -1,6 +1,6 @@
 @file:Suppress("PackageName")
 
-package com.example.KSHLatio
+package com.example.KSHLatio.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
@@ -10,19 +10,26 @@ import android.util.Log
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ksh_latio.R
+import com.example.KSHLatio.GmailInputActivity
+import com.example.KSHLatio.RegisterActivity
+import com.example.KSHLatio.data.local.SessionManager
+import com.example.KSHLatio.ui.pemilik.BaseActivity
 import com.example.KSHLatio.util.ToastHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class LoginActivity : AppCompatActivity() {
 
     private var passwordVisible = false
+    private var selectedRole = "Petani"
+    private lateinit var session: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
         Log.e("onCreate", "LoginActivity dibuat pertama kali")
 
-        // Pilih hak akses (Petani vs Pekerja)
+        session = SessionManager(this)
+
         val btnPetani = findViewById<TextView>(R.id.btnPetani)
         val btnPekerja = findViewById<TextView>(R.id.btnPekerja)
 
@@ -32,13 +39,14 @@ class LoginActivity : AppCompatActivity() {
         btnPetani?.setOnClickListener {
             btnPetani.isSelected = true
             btnPekerja?.isSelected = false
+            selectedRole = "Petani"
         }
         btnPekerja?.setOnClickListener {
             btnPekerja.isSelected = true
             btnPetani?.isSelected = false
+            selectedRole = "Pemilik"
         }
 
-        // Toggle visibility password
         val etPassword = findViewById<EditText>(R.id.etPassword)
         findViewById<ImageView>(R.id.ivToggle)?.setOnClickListener {
             passwordVisible = !passwordVisible
@@ -48,7 +56,6 @@ class LoginActivity : AppCompatActivity() {
             etPassword?.text?.length?.let { len -> etPassword.setSelection(len) }
         }
 
-        // Navigasi Register dengan Gmail
         findViewById<Button>(R.id.btnRegisterGmail)?.setOnClickListener {
             val intent = Intent(this, GmailInputActivity::class.java)
             startActivity(intent)
@@ -59,7 +66,6 @@ class LoginActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Logika Login Multi-Kondisi
         val etEmail = findViewById<EditText>(R.id.etEmail)
         findViewById<Button>(R.id.btnLogin)?.setOnClickListener {
             val inputUser = etEmail?.text?.toString().orEmpty().trim()
@@ -71,7 +77,6 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Read data dari SharedPreferences
             val sharedPref = getSharedPreferences(RegisterActivity.PREF_NAME, MODE_PRIVATE)
             val savedUsername = sharedPref.getString(RegisterActivity.KEY_USERNAME, null)
             val savedPassword = sharedPref.getString(RegisterActivity.KEY_PASSWORD, null)
@@ -83,16 +88,12 @@ class LoginActivity : AppCompatActivity() {
             val isDemoValid = inputUser.isNotBlank() && inputPass.isNotBlank()
 
             if (isConditionOneValid || isConditionTwoValid || isDemoValid) {
-                // Login Berhasil -> Simpan session
-                val userPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-                val editor = userPref.edit()
-                editor.putBoolean("isLoggedIn", true)
-                editor.putBoolean("isLogin", true)
-                editor.putString("username", if (inputUser.contains("@")) inputUser.substringBefore("@") else inputUser)
-                editor.apply()
+                session.isLogin = true
+                session.username = if (inputUser.contains("@")) inputUser.substringBefore("@") else inputUser
+                session.role = selectedRole
 
-                Log.d("Login", "Berhasil login: $inputUser")
-                ToastHelper.showSuccess(this, "Login Berhasil! Selamat datang di SawitMON")
+                Log.d("Login", "Berhasil login: $inputUser as $selectedRole")
+                ToastHelper.showSuccess(this, "Login Berhasil! Selamat datang di SawitMON ($selectedRole)")
 
                 val intent = Intent(this, BaseActivity::class.java)
                 startActivity(intent)

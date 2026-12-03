@@ -1,12 +1,11 @@
 @file:Suppress("PackageName")
 
-package com.example.KSHLatio
+package com.example.KSHLatio.ui.pemilik
 
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.Log
-import android.widget.TextView
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -18,14 +17,17 @@ import com.example.ksh_latio.R
 import com.example.ksh_latio.databinding.ActivityBaseBinding
 import com.example.KSHLatio.aktivitas.AktivitasFragment
 import com.example.KSHLatio.akun.AkunFragment
-import com.example.KSHLatio.home.HomeFragment
 import com.example.KSHLatio.kebun.KebunFragment
+import com.example.KSHLatio.data.local.SessionManager
+import com.example.KSHLatio.ui.auth.LoginActivity
+import com.example.KSHLatio.ui.petani.DashboardPetaniFragment
 import com.example.KSHLatio.util.applySystemBarsPadding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class BaseActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBaseBinding
+    private lateinit var session: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,13 +37,29 @@ class BaseActivity : AppCompatActivity() {
         binding.main.applySystemBarsPadding()
         Log.e("onCreate", "BaseActivity dibuat pertama kali")
 
-        if (savedInstanceState == null) replaceFragment(HomeFragment())
+        session = SessionManager(this)
+
+        val defaultFragment = if (session.role.equals("Petani", ignoreCase = true)) {
+            DashboardPetaniFragment()
+        } else {
+            DashboardPemilikFragment()
+        }
+
+        if (savedInstanceState == null) replaceFragment(defaultFragment)
         highlightDrawer(R.id.home)
 
         binding.bottomNavView.setOnItemSelectedListener {
             highlightDrawer(it.itemId)
             when (it.itemId) {
-                R.id.home -> { replaceFragment(HomeFragment()); true }
+                R.id.home -> {
+                    val frag = if (session.role.equals("Petani", ignoreCase = true)) {
+                        DashboardPetaniFragment()
+                    } else {
+                        DashboardPemilikFragment()
+                    }
+                    replaceFragment(frag)
+                    true
+                }
                 R.id.kebun -> { replaceFragment(KebunFragment()); true }
                 R.id.aktivitas -> { replaceFragment(AktivitasFragment()); true }
                 R.id.akun -> { replaceFragment(AkunFragment()); true }
@@ -106,9 +124,7 @@ class BaseActivity : AppCompatActivity() {
             .setTitle("Konfirmasi")
             .setMessage("Apakah Anda yakin ingin keluar?")
             .setPositiveButton("Ya") { dialog, _ ->
-                val editor = getSharedPreferences("user_pref", MODE_PRIVATE).edit()
-                editor.clear()
-                editor.apply()
+                session.clearSession()
                 dialog.dismiss()
                 startActivity(Intent(this, LoginActivity::class.java))
                 finish()

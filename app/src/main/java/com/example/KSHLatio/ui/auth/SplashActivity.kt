@@ -1,6 +1,6 @@
 @file:Suppress("PackageName")
 
-package com.example.KSHLatio
+package com.example.KSHLatio.ui.auth
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -14,9 +14,13 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.ksh_latio.R
+import com.example.KSHLatio.data.local.SessionManager
+import com.example.KSHLatio.ui.pemilik.BaseActivity
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : AppCompatActivity() {
+
+    private lateinit var session: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,33 +28,30 @@ class SplashActivity : AppCompatActivity() {
         setContentView(R.layout.activity_splash)
         Log.e("onCreate", "SplashActivity dibuat pertama kali")
 
+        session = SessionManager(this)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.splashMain)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-        val isDarkMode = sharedPref.getBoolean("isDarkMode", false)
-        if (isDarkMode) {
+        if (session.isDarkMode) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         } else {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         }
 
-        // Delay 2,5 detik sebelum mengecek SharedPreferences
         Handler(Looper.getMainLooper()).postDelayed({
-            val isLoggedIn = sharedPref.getBoolean("isLoggedIn", false) || sharedPref.getBoolean("isLogin", false)
-
-            val intent = if (isLoggedIn) {
+            val intent = if (session.isLogin) {
                 Intent(this, BaseActivity::class.java)
             } else {
-                Intent(this, LoginActivity::class.java)
+                Intent(this, LandingActivity::class.java)
             }
 
             startActivity(intent)
             finish()
-        }, 2500)
+        }, 2000)
     }
 
     override fun onStart() {

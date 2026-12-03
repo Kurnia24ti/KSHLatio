@@ -1,6 +1,6 @@
-# 📋 AUDIT MATERI PERKULIAHAN MOBILE PROGRAMMING (P2 - P11)
+# 📋 AUDIT MATERI PERKULIAHAN MOBILE PROGRAMMING (P2 - P13)
 
-Dokumen ini berisi hasil audit penerapan seluruh materi perkuliahan dari Pertemuan 2 hingga Pertemuan 11 pada proyek aplikasi **SawitMON** (`com.example.KSHLatio`).
+Dokumen ini berisi hasil audit penerapan seluruh materi perkuliahan dari Pertemuan 2 hingga Pertemuan 13 pada proyek aplikasi **SawitMON** (`com.example.KSHLatio`).
 
 ---
 
@@ -18,10 +18,11 @@ Dokumen ini berisi hasil audit penerapan seluruh materi perkuliahan dari Pertemu
 | **P8 & P9** | Material Components (TextInputLayout, ChipGroup, Wave Vector, GridLayout) | `home/pertemuan_9/NinthActivity.kt`, `activity_ninth.xml`, `bg_header_wave.xml` | **SESUAI** | `TextInputLayout` (`OutlinedBox`), `ChipGroup` filter, `GridLayout` 3 kolom, `MaterialButton`, dan `bg_header_wave.xml` vector background. |
 | **P10** | ListView (ArrayAdapter & SimpleAdapter), Custom Adapter + Glide | `AkunFragment.kt`, `message/MessageFragment.kt`, `MessageAdapter.kt`, `MessageModel.kt` | **SESUAI** | `AkunFragment` memuat `ListView` (`simple_list_item_2`) via `SimpleAdapter`. `MessageFragment` memuat daftar pesan dengan Custom `MessageAdapter` + Glide image loading. |
 | **P11** | TabLayout + ViewPager2, RecyclerView & Onboarding DotsIndicator | `home/pertemuan_10/TenthActivity.kt`, `aktivitas/AktivitasFragment.kt`, `message/tutorial/TutorialMessageActivity.kt` | **SESUAI** | `TenthActivity` memuat `TabLayout` + `ViewPager2` + `RecyclerView` (50 produk + Glide). `AktivitasFragment` memuat `TabLayout` + Badges. Tutorial memuat `ViewPager2` + `DotsIndicator`. |
+| **P13** | Room Database (ORM, Entity, DAO, AppDatabase, FAB) | `data/local/AppDatabase.kt`, `NoteEntity.kt`, `NoteDao.kt`, `home/pertemuan_13/NoteFragment.kt`, `NoteFormActivity.kt` | **SESUAI** | Implementasi Room Database ORM dengan `NoteEntity` (`@Entity`), `NoteDao` (`@Dao`), `AppDatabase` (`@Database`), `NoteFragment` (`rvNotes`, `fabAddNote`), `NoteAdapter` (`btnDelete`), dan `NoteFormActivity` (`btnSaveNote`). |
 
 ---
 
 ## 2. Ringkasan Kesesuaian
 
-- **Kepatuhan Penamaan**: Seluruh nama package (`pertemuan_2` .. `pertemuan_10`), nama class (`SecondActivity`, `ThirdActivity`, dst.), dan ID komponen (`inputNama`, `btnSubmit`, `inputNoTujuan`, `btnKirim`, `listViewItems`, `listMessageItems`, `chipGroupFilter`, `tab_layout`, `view_pager`, `rvProducts`, `tutorialMessageViewPager`, `dot_indicator`) dibuat 100% persis seperti modul praktikum dosen.
-- **Kepatuhan Fitur SawitMON**: Fitur utama SawitMON (Dashboard, Kebun, Aktivitas, Akun, Notifikasi, Detail Snack Latio, Web Help, Dark Mode) dipertahankan dan berjalan sempurna.
+- **Kepatuhan Penamaan**: Seluruh nama package (`pertemuan_2` .. `pertemuan_13`), nama class (`SecondActivity`, `ThirdActivity`, `TenthActivity`, `NoteFormActivity`, dst.), dan ID komponen (`inputNama`, `btnSubmit`, `inputNoTujuan`, `btnKirim`, `listViewItems`, `listMessageItems`, `chipGroupFilter`, `tab_layout`, `view_pager`, `rvProducts`, `tutorialMessageViewPager`, `dot_indicator`, `rvNotes`, `fabAddNote`, `btnSaveNote`) dibuat 100% persis seperti modul praktikum dosen.
+- **Kepatuhan Fitur SawitMON**: Fitur utama SawitMON (Dashboard Pemilik & Petani, Form Pemupukan/Penyiraman/Panen SQLite, Kebun, Aktivitas, Akun, Notifikasi, Detail Snack Latio, Web Help, Dark Mode) dipertahankan dan berjalan sempurna.

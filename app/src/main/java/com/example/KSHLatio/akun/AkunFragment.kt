@@ -14,7 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import com.example.ksh_latio.databinding.FragmentAkunBinding
-import com.example.KSHLatio.BaseActivity
+import com.example.KSHLatio.ui.pemilik.BaseActivity
 import com.example.KSHLatio.DetailSnackActivity
 import com.example.KSHLatio.WebActivity
 import com.example.KSHLatio.util.ToastHelper
