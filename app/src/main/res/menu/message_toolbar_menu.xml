@@ -4,7 +4,7 @@
 
     <item
         android:id="@+id/action_tutorial"
-        android:icon="@drawable/ic_eco"
-        android:title="Petunjuk &amp; Tutorial"
+        android:icon="@drawable/ic_info"
+        android:title="@string/panduan"
         app:showAsAction="ifRoom" />
 </menu>

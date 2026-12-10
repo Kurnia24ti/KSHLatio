@@ -37,6 +37,7 @@ class SixthActivity : AppCompatActivity() {
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(binding.fragmentContainer.id, fragment)
+            .addToBackStack(null) // [P7] tombol back kembali ke fragment sebelumnya
             .commit()
     }
 

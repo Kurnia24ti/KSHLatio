@@ -11,7 +11,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ksh_latio.R
 import com.example.ksh_latio.databinding.ActivityFifthBinding
-import com.example.KSHLatio.WebActivity
 
 class FifthActivity : AppCompatActivity() {
 
@@ -33,9 +32,9 @@ class FifthActivity : AppCompatActivity() {
         }
 
         binding.btnWebView.setOnClickListener {
-            val intent = Intent(this, WebActivity::class.java)
-            intent.putExtra("URL", "https://merdeka.com")
-            intent.putExtra("TITLE", "Web Merdeka")
+            val intent = Intent(this, WebViewActivity::class.java)
+            intent.putExtra(WebViewActivity.EXTRA_URL, "https://merdeka.com")
+            intent.putExtra(WebViewActivity.EXTRA_TITLE, "Web Merdeka")
             startActivity(intent)
         }
     }

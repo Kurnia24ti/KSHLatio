@@ -1,6 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+    // [P13] KSP untuk men-generate kode Room (AppDatabase_Impl)
+    alias(libs.plugins.ksp)
 }
+
+// [P12] Kredensial Supabase dibaca dari local.properties (tidak ikut ter-push ke GitHub)
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun localProp(key: String): String = localProps.getProperty(key, "").trim()
 
 android {
     namespace = "com.example.ksh_latio"
@@ -16,11 +27,16 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "SUPABASE_URL", "\"${localProp("SUPABASE_URL")}\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"${localProp("SUPABASE_KEY")}\"")
+        buildConfigField("String", "SUPABASE_SCHEMA", "\"${localProp("SUPABASE_SCHEMA").ifEmpty { "sawitmon" }}\"")
     }
 
-    // --- AKTIFKAN VIEWBINDING DI SINI ---
+    // [P3] ViewBinding aktif
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     buildTypes {
@@ -42,19 +58,30 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.fragment.ktx)
 
-    // Pertemuan 9, 10, 11 Dependencies
-    implementation("androidx.gridlayout:gridlayout:1.0.0")
-    implementation("com.github.bumptech.glide:glide:4.16.0")
-    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
-    implementation("androidx.viewpager2:viewpager2:1.1.0")
-    implementation("com.tbuonomo:dotsindicator:5.1.0")
+    // [P9] GridLayout
+    implementation(libs.androidx.gridlayout)
+    // [P10] Glide (gambar dari URL)
+    implementation(libs.glide)
+    annotationProcessor(libs.glide.compiler)
+    // [P11] RecyclerView, ViewPager2, DotsIndicator
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.viewpager2)
+    implementation(libs.dotsindicator)
+    implementation(libs.androidx.swiperefreshlayout)
 
-    // Pertemuan 13: Room Database
-    val room_version = "2.6.1"
-    implementation("androidx.room:room-runtime:$room_version")
-    implementation("androidx.room:room-ktx:$room_version")
+    // [P12] Retrofit + Gson + Coroutines (REST API Supabase)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp.logging)
+    implementation(libs.kotlinx.coroutines.android)
+
+    // [P13] Room Database
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

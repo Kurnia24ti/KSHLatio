@@ -1,35 +1,56 @@
 <resources>
-    <string name="app_name">SawitMon</string>
-    <string name="btn_my_project">My Project</string>
-    <string name="main_title">Selamat Datang di App Snack</string>
-    <string name="main_subtitle">Klik tombol di bawah untuk melihat informasi detail snack.</string>
+    <string name="app_name">SawitMON</string>
+    <string name="brand_name">SawitMON</string>
 
-    <!-- Detail Snack Data -->
-    <string name="snack_name">Latio Pedas Gurih</string>
-    <string name="snack_description">Camilan Riangan Dengan Sedikit Pedah Menggugah Selera Indonesia</string>
-    <string name="nutrition_title">Komposisi &amp; Informasi Gizi</string>
-    <string name="nutrition_details">• Lemak Total: 6g\n• Protein: 2g\n• Karbohidrat Total: 17g\n• Gula: 8g\n• Garam (Natrium): 45mg</string>
+    <!-- Splash & Landing -->
+    <string name="splash_tagline">Pemantauan Perawatan Kebun Kelapa Sawit</string>
+    <string name="splash_version">v1.0 · Kebun Ibu Santi, Desa Sibabat</string>
+    <string name="landing_title">SawitMON</string>
+    <string name="landing_subtitle">Platform Monitoring Perkebunan Kelapa Sawit Skala Kecil</string>
+    <string name="landing_desc">Catat pemupukan, penyiraman, dan panen langsung dari kebun, lalu pantau perkembangannya lewat dashboard, grafik, dan riwayat perawatan.</string>
+    <string name="landing_cta">Mulai Sekarang</string>
+    <string name="landing_footer">Pantau kebun Anda kapan saja, di mana saja</string>
+    <string name="landing_explore">PANDUAN\n∨</string>
+    <string name="menu">Menu</string>
+    <string name="menu_masuk">Masuk</string>
 
-    <!-- SawitMON Login UI Strings -->
-    <string name="sawitmon_app_name">SawitMON</string>
+    <!-- Login / Daftar (KF101) -->
     <string name="hero_title">Kelola kebun Anda lebih cerdas</string>
-    <string name="hero_subtitle">Pantau aktivitas, tenaga kerja, dan hasil panen dalam satu dashboard terpadu.</string>
+    <string name="hero_subtitle">Pantau aktivitas perawatan dan hasil panen dalam satu dashboard terpadu.</string>
     <string name="form_title">Masuk ke akun Anda</string>
-    <string name="form_subtitle">Akses dashboard untuk mengelola semua data kebun sawit, tugas, dan panen Anda.</string>
+    <string name="form_subtitle">Masuk sesuai hak akses Anda: pemilik memantau kebun, petani mencatat perawatan.</string>
     <string name="label_hak_akses">Hak Akses</string>
+    <string name="role_pemilik">Pemilik</string>
     <string name="role_petani">Petani</string>
-    <string name="role_pekerja">Pekerja</string>
+    <string name="role_pemilik_kebun">Pemilik Kebun</string>
+    <string name="role_petani_kebun">Petani · Pekerja Kebun</string>
     <string name="label_email">Email</string>
-    <string name="hint_email">nama@email.com</string>
     <string name="label_password">Password</string>
-    <string name="hint_password">Masukkan password Anda</string>
+    <string name="label_nama">Nama lengkap</string>
+    <string name="label_konfirmasi_password">Ulangi password</string>
+    <string name="helper_password">Minimal 6 karakter</string>
     <string name="remember_me">Ingat saya</string>
     <string name="forgot_password">Lupa password?</string>
+    <string name="lupa_password_info">Hubungi pemilik kebun atau admin SawitMON untuk mengatur ulang password akun Anda.</string>
     <string name="btn_login_dashboard">Masuk ke dashboard</string>
-    <string name="divider_or">atau</string>
-    <string name="btn_login_google">Masuk dengan Google</string>
     <string name="no_account_prefix">Belum punya akun?&#160;</string>
     <string name="register_now">Daftar sekarang</string>
+    <string name="register_title">Buat akun SawitMON</string>
+    <string name="register_subtitle">Pilih peran sesuai tugas Anda di kebun.</string>
+    <string name="btn_daftar">Daftar</string>
+    <string name="login_mode_lokal">Mode lokal (Supabase belum diatur). Akun demo:\n• Pemilik: pemilik@sawitmon.id / pemilik123\n• Petani: petani@sawitmon.id / petani123\nKetuk kotak ini untuk mengisi akun demo.</string>
+    <string name="login_berhasil">Selamat datang, %1$s!</string>
+    <string name="login_gagal">Login gagal</string>
+    <string name="daftar_berhasil">Pendaftaran berhasil</string>
+    <string name="daftar_berhasil_msg">Akun Anda sudah aktif. Silakan masuk dengan email dan password yang baru dibuat.</string>
+    <string name="daftar_konfirmasi_msg">Kami mengirim email konfirmasi. Buka email tersebut, lalu masuk ke SawitMON.</string>
+    <string name="daftar_gagal">Pendaftaran gagal</string>
+    <string name="ke_login">Ke halaman login</string>
+    <string name="err_email_kosong">Email wajib diisi</string>
+    <string name="err_email_format">Format email tidak valid</string>
+    <string name="err_password_kosong">Password wajib diisi</string>
+    <string name="err_nama">Nama minimal 3 huruf</string>
+    <string name="err_konfirmasi">Password tidak sama</string>
 
     <!-- Navigasi + Drawer -->
     <string name="nav_dashboard">Dashboard</string>
@@ -37,55 +58,204 @@
     <string name="nav_aktivitas">Aktivitas</string>
     <string name="nav_akun">Akun</string>
     <string name="drawer_portal">Portal Petani</string>
+    <string name="drawer_portal_pemilik">Portal Pemilik</string>
     <string name="drawer_data_kebun">Data Kebun</string>
     <string name="drawer_riwayat">Riwayat Data</string>
     <string name="drawer_profil">Profil</string>
     <string name="drawer_logout">Logout</string>
+    <string name="logout_title">Keluar dari SawitMON?</string>
+    <string name="logout_message">Sesi Anda akan diakhiri dan Anda perlu login kembali untuk mengakses data kebun.</string>
 
     <!-- Umum -->
     <string name="see_all">Lihat semua</string>
     <string name="see_detail">Lihat detail</string>
-    <string name="brand_name">SawitMON</string>
+    <string name="ok">OK</string>
+    <string name="ya">Ya</string>
+    <string name="batal">Batal</string>
+    <string name="hapus">Hapus</string>
+    <string name="coba_lagi">Coba lagi</string>
+    <string name="reset">Reset</string>
+    <string name="semua">Semua</string>
+    <string name="memuat">Memuat…</string>
+    <string name="refresh">Refresh</string>
+    <string name="notifikasi">Notifikasi</string>
+    <string name="avatar">Foto profil</string>
+    <string name="hari_ini">Hari ini</string>
+    <string name="bulan_ini">Bulan ini</string>
+    <string name="kegiatan">kegiatan</string>
+    <string name="n_data">%1$d data</string>
+    <string name="pilih_periode">Pilih periode</string>
+    <string name="periode_bulan">%1$d bulan ▾</string>
+    <string name="n_bulan_terakhir">%1$d bulan terakhir</string>
 
-    <!-- Dashboard (Home) -->
+    <!-- Jenis aktivitas -->
+    <string name="jenis_pemupukan">Pemupukan</string>
+    <string name="jenis_penyiraman">Penyiraman</string>
+    <string name="jenis_panen">Panen</string>
+
+    <!-- Dashboard Pemilik (KF107, KF108) -->
     <string name="home_panel">PANEL PEMILIK</string>
     <string name="home_title">Ringkasan Kinerja Kebun Anda</string>
-    <string name="home_ops">Operasional hari ini</string>
+    <string name="home_ops">Operasional kebun</string>
     <string name="home_chart_title">Grafik Hasil Panen</string>
-    <string name="home_chart_sub">Tren panen selama 6 bulan terakhir</string>
+    <string name="home_chart_sub">Total panen per bulan, %1$d bulan terakhir</string>
     <string name="home_chart_legend">Hasil panen (kg)</string>
-    <string name="home_chart_growth">+ 19,4% semester ini</string>
-    <string name="home_period">6 bulan ▾</string>
     <string name="home_recent">Aktivitas Terbaru</string>
+    <string name="total_panen">Total Panen</string>
+    <string name="panen_bulan_ini">Panen bulan ini</string>
+    <string name="produktivitas">Produktivitas</string>
+    <string name="ton_per_ha">Ton / hektar (12 bulan)</string>
+    <string name="aktivitas">Aktivitas</string>
+    <string name="blok_aktif">Blok aktif</string>
+    <string name="dari_n_blok">dari %1$d blok</string>
+    <string name="update_terakhir">Update terakhir: %1$s · %2$s oleh %3$s</string>
+    <string name="update_terakhir_kosong">Belum ada update dari petani</string>
+    <string name="belum_ada_data_perawatan">Belum ada data perawatan. Data akan muncul setelah petani mencatat pemupukan, penyiraman, atau panen.</string>
+    <string name="data_panen_belum_ada">Data panen belum tersedia</string>
+    <string name="tren_periode">%1$s%% dalam periode ini</string>
 
-    <!-- Status perangkat (Aktivitas) -->
-    <string name="akt_brand">TANI CERDAS</string>
-    <string name="akt_header">Dashboard</string>
-    <string name="akt_welcome_label">SELAMAT DATANG</string>
-    <string name="akt_welcome_title">Selamat datang</string>
-    <string name="akt_welcome_desc">Cek kegiatan pertanian Anda hari ini dan pantau hasil kebun dengan mudah.</string>
-    <string name="akt_create">Buat aksi</string>
-    <string name="akt_summary">Ringkasan aktivitas</string>
-    <string name="akt_today">Hari ini</string>
-    <string name="akt_chart_title">Grafik Aktivitas Bulanan</string>
-    <string name="akt_chart_sub">Total pengajuan, penanganan, dan panen.</string>
-    <string name="akt_month_default">Oktober ▾</string>
-    <string name="akt_no_data">Belum ada data</string>
-    <string name="akt_recent">Aktivitas Terbaru</string>
-    <string name="tab_pengajuan">Pengajuan</string>
-    <string name="tab_penanganan">Penanganan</string>
-    <string name="tab_panen">Panen</string>
-
-    <!-- Kebun (Dashboard Petani) -->
+    <!-- Dashboard Petani -->
     <string name="kbn_label">DASHBOARD PETANI</string>
     <string name="kbn_welcome">Selamat datang,\n%1$s!</string>
-    <string name="kbn_desc">Pantau kebun, hasil panen, dan aktivitas harian Anda dalam satu tempat.</string>
-    <string name="kbn_status">● Kebun aktif · Kondisi baik</string>
-    <string name="kbn_summary">Ringkasan kebun</string>
-    <string name="kbn_recent">Aktivitas terbaru</string>
+    <string name="petani_desc">Catat pemupukan, penyiraman, dan hasil panen langsung dari kebun.</string>
+    <string name="status_input_terakhir">● Input terakhir: %1$s</string>
+    <string name="status_belum_input">● Belum ada input</string>
+    <string name="input_perawatan">Input Perawatan</string>
+    <string name="ringkasan_saya">Ringkasan saya bulan ini</string>
+    <string name="input_bulan_ini">Input bulan ini</string>
+    <string name="aktivitas_saya">Aktivitas terbaru saya</string>
+    <string name="belum_ada_input">Belum ada catatan. Tekan salah satu tombol Input Perawatan di atas.</string>
+
+    <!-- Form input (KF103 - KF105) -->
+    <string name="title_form_pemupukan">Input Pemupukan</string>
+    <string name="title_form_penyiraman">Input Penyiraman</string>
+    <string name="title_form_panen">Input Panen</string>
+    <string name="petani_oleh">Dicatat oleh %1$s</string>
+    <string name="info_pemupukan">Isi jenis pupuk, jumlah, tanggal, dan blok kebun yang dipupuk.</string>
+    <string name="info_penyiraman">Isi tanggal penyiraman dan kondisi kebun saat disiram.</string>
+    <string name="info_panen">Isi jumlah hasil panen (kg), tanggal, dan blok kebun yang dipanen.</string>
+    <string name="label_jenis_pupuk">Jenis pupuk</string>
+    <string name="label_jumlah_pupuk">Jumlah pupuk</string>
+    <string name="label_hasil_panen">Jumlah hasil panen</string>
+    <string name="label_tanggal">Tanggal</string>
+    <string name="label_blok">Blok kebun</string>
+    <string name="label_kondisi">Kondisi kebun</string>
+    <string name="label_catatan">Catatan</string>
+    <string name="label_rincian">Rincian</string>
+    <string name="label_dicatat_oleh">Dicatat oleh</string>
+    <string name="helper_kg">Dalam kilogram (kg)</string>
+    <string name="helper_opsional">Opsional</string>
+    <string name="btn_simpan">Simpan</string>
+    <string name="err_jenis_pupuk">Jenis pupuk wajib diisi</string>
+    <string name="err_blok">Pilih blok kebun</string>
+    <string name="err_kondisi">Pilih kondisi kebun</string>
+    <string name="blok_kosong_helper">Belum ada blok. Minta pemilik menambahkan blok di menu Kebun.</string>
+    <string name="data_tersimpan">Data berhasil disimpan</string>
+    <string name="data_tersimpan_msg">Catatan perawatan sudah tersimpan dan bisa dilihat pemilik kebun.</string>
+    <string name="gagal_menyimpan">Gagal menyimpan, coba lagi</string>
+
+    <string-array name="jenis_pupuk">
+        <item>NPK</item>
+        <item>Urea</item>
+        <item>KCl</item>
+        <item>TSP</item>
+        <item>Dolomit</item>
+        <item>Kieserit</item>
+        <item>Borat</item>
+        <item>Kompos Organik</item>
+    </string-array>
+    <string-array name="kondisi_kebun">
+        <item>Tanah kering</item>
+        <item>Normal</item>
+        <item>Lembap</item>
+        <item>Tergenang</item>
+    </string-array>
+
+    <!-- Aktivitas / Riwayat (KF109, KF110) -->
+    <string name="riwayat_label">RIWAYAT DATA</string>
+    <string name="riwayat_title">Riwayat Perawatan</string>
+    <string name="riwayat_title_petani">Riwayat Input Saya</string>
+    <string name="riwayat_desc">Telusuri pemupukan, penyiraman, dan panen. Saring berdasarkan jenis atau periode.</string>
+    <string name="riwayat_perawatan">Daftar riwayat</string>
+    <string name="akt_create">Buat aksi</string>
+    <string name="akt_chart_title">Grafik Aktivitas Perawatan</string>
+    <string name="akt_chart_sub">Frekuensi pemupukan, penyiraman, dan panen</string>
+    <string name="kali_bulan_ini">kali bulan ini</string>
+    <string name="kg_bulan_ini">kg bulan ini</string>
+    <string name="aktivitas_hari_ini">Aktivitas hari ini</string>
+    <string name="semua_periode">Semua periode</string>
+    <string name="belum_ada_riwayat">Belum ada riwayat perawatan</string>
+    <string name="data_tidak_ditemukan">Data tidak ditemukan</string>
+    <string name="data_aktivitas_belum_ada">Data aktivitas belum tersedia</string>
+
+    <!-- Kebun -->
+    <string name="kebun_label">DATA KEBUN</string>
+    <string name="kebun_title">Lahan &amp; Blok Kebun</string>
+    <string name="luas_kebun">Luas kebun</string>
+    <string name="pohon_produktif">Pohon produktif</string>
+    <string name="daftar_blok">Daftar blok</string>
+    <string name="tambah_blok">Tambah blok</string>
+    <string name="ubah_blok">Ubah blok</string>
+    <string name="hapus_blok">Hapus blok</string>
+    <string name="kelola_blok">Kelola blok</string>
+    <string name="hapus_blok_msg">Hapus %1$s? Riwayat perawatan di blok ini tetap tersimpan.</string>
+    <string name="blok_kosong">Belum ada blok kebun</string>
+    <string name="info_blok">%1$s · %2$d pohon</string>
+    <string name="panen_12_bulan">Panen 12 bulan: %1$s</string>
+    <string name="terakhir_x">Terakhir: %1$s</string>
+    <string name="belum_ada_aktivitas_blok">Belum ada aktivitas di blok ini</string>
+    <string name="label_nama_blok">Nama blok</string>
+    <string name="label_luas">Luas</string>
+    <string name="label_pohon">Jumlah pohon</string>
+    <string name="err_nama_blok">Nama blok wajib diisi</string>
+    <string name="err_luas">Luas harus angka lebih dari 0</string>
+    <string name="err_pohon">Jumlah pohon harus angka</string>
+
+    <!-- Catatan Kebun (P13 Room) -->
+    <string name="catatan_kebun">Catatan Kebun</string>
+    <string name="catatan_kebun_desc">Catatan bebas: temuan hama, rencana kerja, dll.</string>
+    <string name="catatan_kosong">Belum ada catatan. Tekan + untuk menambah.</string>
+    <string name="tambah_catatan">Tambah Catatan</string>
+    <string name="judul_catatan">Judul catatan</string>
+    <string name="isi_catatan">Isi catatan</string>
+    <string name="simpan_catatan">Simpan Catatan</string>
+    <string name="catatan_tersimpan">Catatan berhasil disimpan</string>
+    <string name="catatan_dihapus">Catatan \"%1$s\" dihapus</string>
+    <string name="isi_semua_kolom">Isi semua kolom!</string>
 
     <!-- Akun -->
+    <string name="mode_gelap">Mode gelap</string>
+    <string name="menu_lainnya">MENU LAINNYA</string>
+    <string name="mode_supabase">Data tersinkron dengan server (Supabase)</string>
+    <string name="mode_lokal">Mode lokal · data tersimpan di HP ini</string>
+    <string name="panduan">Panduan Penggunaan</string>
     <string name="akun_help">Pusat Bantuan</string>
     <string name="akun_about">Tentang Aplikasi</string>
-    <string name="back">Kembali</string>
+    <string name="lab_praktikum">Lab Praktikum</string>
+    <string name="menu_notif_desc">Catatan perawatan terbaru dari kebun</string>
+    <string name="menu_panduan_desc">Tutorial singkat memakai SawitMON</string>
+    <string name="menu_bantuan_desc">Cara input data, membaca grafik, dan FAQ</string>
+    <string name="menu_lab_desc">Latihan modul Pemrograman Mobile P2 - P13</string>
+    <string name="menu_tentang_desc">Versi aplikasi dan informasi pengembang</string>
+    <string name="tentang_isi">SawitMON v1.0\nSistem Pemantauan Perawatan Kebun Kelapa Sawit Skala Kecil.\n\nStudi kasus: Kebun Ibu Santi, Desa Sibabat, Kec. Seberida, Kab. Indragiri Hulu.\n\nDikembangkan oleh Kelompok 1 - Teknik Informatika, Politeknik Caltex Riau.</string>
+
+    <!-- Notifikasi & Tutorial (P10, P11) -->
+    <string name="notif_kosong">Belum ada notifikasi</string>
+    <string name="notif_selamat_datang">Halo %1$s, berikut catatan perawatan terbaru di kebun.</string>
+    <string name="tutup_tutorial">Lanjut</string>
+    <string name="lanjut">Lanjut</string>
+    <string name="mulai_gunakan">Mulai gunakan SawitMON</string>
+    <string name="tutorial_1_title">Catat dari kebun</string>
+    <string name="tutorial_1_desc">Petani mencatat pemupukan, penyiraman, dan panen langsung dari smartphone. Cukup isi form lalu tekan Simpan.</string>
+    <string name="tutorial_2_title">Pantau dengan grafik</string>
+    <string name="tutorial_2_desc">Pemilik melihat total panen, tren panen bulanan, dan frekuensi perawatan tanpa membaca data satu per satu.</string>
+    <string name="tutorial_3_title">Telusuri riwayat</string>
+    <string name="tutorial_3_desc">Saring riwayat berdasarkan jenis aktivitas atau rentang tanggal untuk evaluasi berkala.</string>
+
+    <!-- Lab Praktikum (P3, P12) -->
+    <string name="verif">Verification</string>
+    <string name="galeri_foto">Galeri Foto (picsum.photos)</string>
+    <string name="foto_galeri">Foto galeri</string>
+    <string name="gagal_cat_fact">Gagal mengambil fakta kucing.</string>
+    <string name="gagal_gambar">Gagal memuat gambar</string>
 </resources>

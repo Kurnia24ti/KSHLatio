@@ -22,7 +22,7 @@
             android:id="@+id/bottom_nav_view"
             style="@style/Widget.MaterialComponents.BottomNavigationView"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:background="@color/white" android:elevation="8dp"
+            android:background="@color/surface" android:elevation="8dp"
             app:itemIconTint="@color/nav_item_color"
             app:itemTextColor="@color/nav_item_color"
             app:labelVisibilityMode="labeled"
@@ -56,7 +56,8 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="@string/brand_name" android:textColor="@color/primary_dark"
                     android:textSize="16sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                <TextView android:id="@+id/tvPortal"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="@string/drawer_portal" android:textColor="@color/text_gray"
                     android:textSize="11sp" />
             </LinearLayout>

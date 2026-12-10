@@ -1,28 +1,21 @@
-# 📋 AUDIT MATERI PERKULIAHAN MOBILE PROGRAMMING (P2 - P13)
+# Audit Materi Pemrograman Mobile (P2 - P13) pada SawitMON
 
-Dokumen ini berisi hasil audit penerapan seluruh materi perkuliahan dari Pertemuan 2 hingga Pertemuan 13 pada proyek aplikasi **SawitMON** (`com.example.KSHLatio`).
+Diperiksa ulang terhadap modul di `MOBILE-MATERIAL` dan dibuktikan dengan build sukses + uji jalan di emulator.
 
----
+| Pertemuan | Materi | Penerapan di SawitMON | Latihan modul (nama sesuai modul) |
+|---|---|---|---|
+| P2 | Kotlin, Activity, ConstraintLayout, findViewById, onClick | Seluruh layar | `pertemuan_2/BelajarKotlin`, `SecondActivity` (`inputNama`, `btnSubmit`, `textNama`) |
+| P3 | ViewBinding, atribut, resource (drawable, **font**, string, color), Intent | ViewBinding di semua layar; font **Poppins** (`res/font`) untuk seluruh aplikasi; semua teks di `strings.xml` | `ThirdActivity` (`btnKirim`, `inputNoTujuan`, `textVerif` + `@font/poppins_bold`), `ThirdResultActivity` |
+| P4 | putExtra, lifecycle log, Snackbar, MaterialAlertDialog, MaterialCardView | Log `onCreate/onStart/onDestroy` di **semua** Activity; dialog konfirmasi logout/hapus; kartu statistik | `FourthActivity` (`btnShowSnackbar`, `btnShowAlertDialog`), dibuka dari Lab Praktikum dengan extra name/from/age |
+| P5 | Toolbar + back, Option Menu, CoordinatorLayout + AppBarLayout, WebView, Vector Asset | Toolbar di semua halaman; Pusat Bantuan memakai WebView (`assets/bantuan.html`); ikon `ic_xxx` | `FifthActivity`, `pertemuan_5/WebViewActivity` (`webView`, `canGoBack`, hide toolbar saat scroll) |
+| P6 | SharedPreferences `user_pref`, isLogin, Splash Screen | `SessionManager` (isLogin, peran, token, tema, ingat email); `SplashScreenActivity` (`lifecycleScope` + `delay`) cek sesi | - |
+| P7 | Fragment, BaseActivity + BottomNavigationView, Toolbar di Fragment | `BaseActivity` (`fragment_container`, `bottom_nav_view`) 4 menu + drawer | `SixthActivity` (`btnFragment1..3`, `addToBackStack`) |
+| P9* | TextInputLayout, MaterialButton, Chip/ChipGroup, background drawable, GridLayout | Semua form memakai TextInputLayout; filter riwayat `chipGroupFilter`; Lab Praktikum memakai GridLayout | `NinthActivity` |
+| P10 | ListView (ArrayAdapter, SimpleAdapter), Custom Adapter + Glide | Menu Akun `listViewItems` (SimpleAdapter `simple_list_item_2`); Notifikasi `listMessageItems` + `MessageAdapter` + Glide | - |
+| P11 | TabLayout + ViewPager2, RecyclerView, Onboarding + DotsIndicator | RecyclerView riwayat & blok; onboarding Panduan Penggunaan (`Tutorial1/2/3Fragment`, `tutorialMessageViewPager`, `dot_indicator`) | `TenthActivity` (`tab_layout`, `view_pager`, badge, `rvProducts` 50 produk) |
+| P12 | REST API, BaaS Supabase, Retrofit | **Seluruh data SawitMON** lewat Retrofit ke Supabase (`SupabaseApiService/Client`, schema `mobile`, Accept/Content-Profile) | `TwelfthActivity`: `CatFactApiService/Client`, `PhotoApiService/Client`, `tvCatFact`, `btnRefresh`, `rvGallery`, `PhotoAdapter`, `item_photo` |
+| P13 | Room (Entity, DAO, Database, coroutine), FAB, delete | Room = penyimpanan mode lokal & cache offline (pemupukan, penyiraman, panen, blok, users); Catatan Kebun | `note/NoteFragment` (`rvNotes`, `fabAddNote`), `NoteFormActivity` (`btnSaveNote`), `NoteAdapter` (`btnDelete`) |
 
-## 1. Pemetaan & Hasil Audit per Pertemuan
+\* Modul P8-P9 = materi Material Components yang ada di file modul Pertemuan 10.
 
-| Pertemuan | Konsep / Materi Utama | File Kode Terkait | Status | Penjelasan Implementasi |
-|---|---|---|---|---|
-| **P1** | Setup Android Studio, SDK, Gradle DSL, ViewBinding | `build.gradle.kts`, `AndroidManifest.xml` | **SESUAI** | Proyek terkonfigurasi dengan ViewBinding aktif dan terkompilasi sempurna. |
-| **P2** | Kotlin Dasar, Activity, ConstraintLayout, `findViewById` | `home/pertemuan_2/BelajarKotlin.kt`, `SecondActivity.kt`, `activity_second.xml` | **SESUAI** | `BelajarKotlin.kt` memuat contoh fungsi Kotlin. `SecondActivity` mendemonstrasikan `findViewById` (`inputNama`, `btnSubmit`, `textNama`) & Toast/Log. |
-| **P3** | ViewBinding, Layout Attributes & Resource, Intent | `home/pertemuan_3/ThirdActivity.kt`, `ThirdResultActivity.kt`, `activity_third.xml` | **SESUAI** | `ActivityThirdBinding` digunakan untuk membaca input `inputNoTujuan` dan mengirim Intent ke `ThirdResultActivity`. |
-| **P4** | Intent Extra, Activity Lifecycle, Snackbar, Dialog, CardView | `home/pertemuan_4/FourthActivity.kt`, `activity_fourth.xml`, `BaseActivity.kt` | **SESUAI** | Mendemonstrasikan `putExtra`/`getStringExtra`, Log lifecycle (`onCreate`, `onStart`, `onDestroy`), `Snackbar`, `MaterialAlertDialogBuilder`, dan `MaterialCardView`. |
-| **P5** | Toolbar, Option Menu, CoordinatorLayout, WebView, Vector Asset | `home/pertemuan_5/FifthActivity.kt`, `WebActivity.kt`, `activity_fifth.xml`, `main_menu.xml` | **SESUAI** | Toolbar + back indicator, Option Menu (Search, Settings), CoordinatorLayout + AppBarLayout (`scroll|enterAlways`) + NestedScrollView, serta WebViewClient. |
-| **P6** | SharedPreferences, SessionManager, Splash Screen, Dark Mode | `data/SessionManager.kt`, `SplashActivity.kt`, `LoginActivity.kt`, `AkunFragment.kt` | **SESUAI** | SessionManager membungkus sesi `isLogin`, `username`, `role`, `dark_mode`. SplashActivity mengecek sesi & tema. Login & Logout berfungsi penuh. |
-| **P7** | Fragment Transactions, BaseActivity + BottomNavigationView | `BaseActivity.kt`, `home/pertemuan_6/SixthActivity.kt`, `Satu/Dua/TigaFragment.kt` | **SESUAI** | `BaseActivity` mengelola 4 tab utama (Dashboard, Kebun, Aktivitas, Akun). `SixthActivity` mendemonstrasikan transaksi fragment manual tanpa penumpukan backstack. |
-| **P8 & P9** | Material Components (TextInputLayout, ChipGroup, Wave Vector, GridLayout) | `home/pertemuan_9/NinthActivity.kt`, `activity_ninth.xml`, `bg_header_wave.xml` | **SESUAI** | `TextInputLayout` (`OutlinedBox`), `ChipGroup` filter, `GridLayout` 3 kolom, `MaterialButton`, dan `bg_header_wave.xml` vector background. |
-| **P10** | ListView (ArrayAdapter & SimpleAdapter), Custom Adapter + Glide | `AkunFragment.kt`, `message/MessageFragment.kt`, `MessageAdapter.kt`, `MessageModel.kt` | **SESUAI** | `AkunFragment` memuat `ListView` (`simple_list_item_2`) via `SimpleAdapter`. `MessageFragment` memuat daftar pesan dengan Custom `MessageAdapter` + Glide image loading. |
-| **P11** | TabLayout + ViewPager2, RecyclerView & Onboarding DotsIndicator | `home/pertemuan_10/TenthActivity.kt`, `aktivitas/AktivitasFragment.kt`, `message/tutorial/TutorialMessageActivity.kt` | **SESUAI** | `TenthActivity` memuat `TabLayout` + `ViewPager2` + `RecyclerView` (50 produk + Glide). `AktivitasFragment` memuat `TabLayout` + Badges. Tutorial memuat `ViewPager2` + `DotsIndicator`. |
-| **P13** | Room Database (ORM, Entity, DAO, AppDatabase, FAB) | `data/local/AppDatabase.kt`, `NoteEntity.kt`, `NoteDao.kt`, `home/pertemuan_13/NoteFragment.kt`, `NoteFormActivity.kt` | **SESUAI** | Implementasi Room Database ORM dengan `NoteEntity` (`@Entity`), `NoteDao` (`@Dao`), `AppDatabase` (`@Database`), `NoteFragment` (`rvNotes`, `fabAddNote`), `NoteAdapter` (`btnDelete`), dan `NoteFormActivity` (`btnSaveNote`). |
-
----
-
-## 2. Ringkasan Kesesuaian
-
-- **Kepatuhan Penamaan**: Seluruh nama package (`pertemuan_2` .. `pertemuan_13`), nama class (`SecondActivity`, `ThirdActivity`, `TenthActivity`, `NoteFormActivity`, dst.), dan ID komponen (`inputNama`, `btnSubmit`, `inputNoTujuan`, `btnKirim`, `listViewItems`, `listMessageItems`, `chipGroupFilter`, `tab_layout`, `view_pager`, `rvProducts`, `tutorialMessageViewPager`, `dot_indicator`, `rvNotes`, `fabAddNote`, `btnSaveNote`) dibuat 100% persis seperti modul praktikum dosen.
-- **Kepatuhan Fitur SawitMON**: Fitur utama SawitMON (Dashboard Pemilik & Petani, Form Pemupukan/Penyiraman/Panen SQLite, Kebun, Aktivitas, Akun, Notifikasi, Detail Snack Latio, Web Help, Dark Mode) dipertahankan dan berjalan sempurna.
+Catatan: compiler Room memakai **KSP 2.3.10 + Room 2.8.4** (versi yang kompatibel dengan Kotlin bawaan AGP 9).

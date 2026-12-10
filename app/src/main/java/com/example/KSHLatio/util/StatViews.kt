@@ -8,15 +8,17 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
+import com.example.KSHLatio.data.model.AktivitasItem
 import com.example.ksh_latio.R
 import com.example.ksh_latio.databinding.ItemAktivitasBinding
 import com.example.ksh_latio.databinding.ItemStatBigBinding
 import com.example.ksh_latio.databinding.ItemStatKebunBinding
 import com.example.ksh_latio.databinding.ItemStatOpsBinding
 import com.example.ksh_latio.databinding.ItemStatStatusBinding
-import com.example.KSHLatio.data.DummyData
 
-private fun ImageView.tintIcon(iconRes: Int, iconColor: Int, softColor: Int) {
+/** Komponen kartu statistik yang dipakai berulang di dashboard. */
+
+fun ImageView.tintIcon(iconRes: Int, iconColor: Int, softColor: Int) {
     setImageResource(iconRes)
     imageTintList = ColorStateList.valueOf(ContextCompat.getColor(context, iconColor))
     backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, softColor))
@@ -81,26 +83,32 @@ fun LinearLayout.addKebunStat(
     b.tvValue.text = value
     b.tvLabel.text = label
     b.ivIcon.tintIcon(iconRes, iconColor, softColor)
+    if (onClick == null) b.ivArrow.visibility = View.GONE
     b.root.setOnClickListener { onClick?.invoke() }
     addView(b.root)
+}
+
+/** Isi satu baris aktivitas perawatan ke binding item_aktivitas. */
+fun ItemAktivitasBinding.bind(item: AktivitasItem, showDivider: Boolean, tampilkanPetani: Boolean) {
+    val ctx = root.context
+    tvJudul.text = item.judul
+    tvDetail.text = if (tampilkanPetani) "${item.detail} · oleh ${item.petani}" else item.detail
+    ivIcon.tintIcon(item.jenis.iconRes, item.jenis.colorRes, item.jenis.softColorRes)
+    tvStatus.text = item.jenis.label
+    tvStatus.setTextColor(ContextCompat.getColor(ctx, item.jenis.colorRes))
+    tvStatus.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, item.jenis.softColorRes))
+    tvWaktu.text = Format.relatif(item.tanggal)
+    divider.visibility = if (showDivider) View.VISIBLE else View.GONE
 }
 
 fun LinearLayout.addAktivitas(
-    item: DummyData.Aktivitas,
+    item: AktivitasItem,
     showDivider: Boolean = true,
-    iconRes: Int = R.drawable.ic_description,
+    tampilkanPetani: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
     val b = ItemAktivitasBinding.inflate(LayoutInflater.from(context), this, false)
-    b.tvJudul.text = item.judul
-    b.tvDetail.text = item.detail
-    b.ivIcon.setImageResource(iconRes)
-    if (item.status.isBlank()) b.tvStatus.visibility = View.GONE else b.tvStatus.text = item.status
-    if (item.waktu.isBlank()) b.tvWaktu.visibility = View.GONE else b.tvWaktu.text = item.waktu
-    if (!showDivider) b.divider.visibility = View.GONE
+    b.bind(item, showDivider, tampilkanPetani)
     b.root.setOnClickListener { onClick?.invoke() }
     addView(b.root)
 }
-
-fun String.toDisplayName(): String =
-    substringBefore("@").ifBlank { "Pengguna" }.replaceFirstChar { it.uppercase() }

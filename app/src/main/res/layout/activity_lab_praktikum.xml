@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lab Praktikum: akses latihan modul Pertemuan 2 - 13 ([P9] GridLayout 2 kolom) -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_app">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:layout_scrollFlags="scroll|enterAlways"
+            app:titleTextColor="@android:color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.gridlayout.widget.GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            app:columnCount="2"
+            app:useDefaultMargins="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToSecond"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P2 · Kotlin &amp; findViewById"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToThird"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P3 · ViewBinding &amp; Intent"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToFourth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P4 · Intent Extra, Snackbar, Dialog"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToFifth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P5 · Toolbar, Menu &amp; WebView"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToSixth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P7 · Fragment Transaction"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToNinth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P9 · Material Components"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToMessage"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P10 · ListView Custom Adapter"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToTenth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P11 · TabLayout &amp; RecyclerView"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToTutorial"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P11 · Onboard ViewPager2"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToTwelfth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P12 · Retrofit REST API"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToThirteenth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P13 · Room Database (Note)"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+        </androidx.gridlayout.widget.GridLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

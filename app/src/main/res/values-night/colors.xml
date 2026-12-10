@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [P6] Warna mode gelap (preferensi tema disimpan di SharedPreferences) -->
+<resources>
+    <color name="surface">#17201C</color>
+    <color name="bg_app">#0E1411</color>
+    <color name="primary_dark">#B9F3D0</color>
+    <color name="text_dark">#E5E7EB</color>
+    <color name="text_gray">#9CA3AF</color>
+    <color name="stroke">#2A3530</color>
+    <color name="mint">#163A2A</color>
+    <color name="mint_stroke">#1F4D37</color>
+    <color name="blue_soft">#1B2A44</color>
+    <color name="amber_soft">#3A2E12</color>
+    <color name="purple_soft">#2A2142</color>
+    <color name="decor_circle">#1D4430</color>
+    <color name="input_bg">#1C2621</color>
+    <color name="border">#2A3530</color>
+</resources>

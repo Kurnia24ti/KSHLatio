@@ -12,6 +12,7 @@ import com.example.ksh_latio.R
 import com.example.ksh_latio.databinding.ItemMessageBinding
 import com.google.android.material.snackbar.Snackbar
 
+// [P10] Custom ArrayAdapter: menampilkan avatar (Glide), pengirim, dan isi pesan
 class MessageAdapter(
     context: Context,
     private val messages: List<MessageModel>
@@ -20,30 +21,21 @@ class MessageAdapter(
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val binding = ItemMessageBinding.inflate(LayoutInflater.from(context), parent, false)
         val view = binding.root
+        val message = messages[position]
 
-        val data = messages[position]
+        Glide.with(context)
+            .load(message.avatarUrl)
+            .placeholder(R.drawable.bg_circle_mint)
+            .circleCrop()
+            .into(binding.avatarImg)
 
-        if (data.avatarUrl.isNotBlank()) {
-            Glide.with(context)
-                .load(data.avatarUrl)
-                .placeholder(R.drawable.ic_eco)
-                .error(R.drawable.ic_eco)
-                .into(binding.avatarImg)
-        } else {
-            binding.avatarImg.setImageResource(R.drawable.ic_eco)
-        }
-
-        binding.textSender.text = data.senderName
-        binding.textMessage.text = data.messageText
+        binding.textSender.text = message.senderName
+        binding.textMessage.text = message.messageText
+        binding.textWaktu.text = message.waktu
 
         view.setOnClickListener {
-            Snackbar.make(
-                parent,
-                "Pesan dari ${data.senderName}: ${data.messageText}",
-                Snackbar.LENGTH_SHORT
-            ).show()
+            Snackbar.make(parent, "Pesan dari ${message.senderName}: ${message.messageText}", Snackbar.LENGTH_SHORT).show()
         }
-
         return view
     }
 }

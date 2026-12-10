@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/bg_app"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLogout"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="@string/drawer_logout"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        app:backgroundTint="@color/danger"
+        app:cornerRadius="26dp"
+        app:icon="@drawable/ic_logout"
+        app:iconGravity="textStart" />
+
+    <TextView
+        android:id="@+id/tvVersi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="@string/splash_version"
+        android:textColor="@color/text_gray"
+        android:textSize="11sp" />
+</LinearLayout>

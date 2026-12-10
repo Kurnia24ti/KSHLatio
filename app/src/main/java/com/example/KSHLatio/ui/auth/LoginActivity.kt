@@ -4,128 +4,127 @@ package com.example.KSHLatio.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
-import android.text.method.HideReturnsTransformationMethod
-import android.text.method.PasswordTransformationMethod
 import android.util.Log
-import android.widget.*
+import android.util.Patterns
+import android.view.View
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import com.example.ksh_latio.R
-import com.example.KSHLatio.GmailInputActivity
-import com.example.KSHLatio.RegisterActivity
-import com.example.KSHLatio.data.local.SessionManager
-import com.example.KSHLatio.ui.pemilik.BaseActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.KSHLatio.BaseActivity
+import com.example.KSHLatio.app
+import com.example.KSHLatio.data.SessionManager
+import com.example.KSHLatio.data.api.SupabaseApiClient
 import com.example.KSHLatio.util.ToastHelper
+import com.example.KSHLatio.util.applySystemBarsPadding
+import com.example.ksh_latio.R
+import com.example.ksh_latio.databinding.ActivityLoginBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
+/**
+ * KF101 / UC01 Login.
+ * Pengguna memilih hak akses (Pemilik / Petani), memasukkan email & password,
+ * lalu diarahkan ke dashboard sesuai perannya.
+ */
 class LoginActivity : AppCompatActivity() {
 
-    private var passwordVisible = false
-    private var selectedRole = "Petani"
-    private lateinit var session: SessionManager
+    private lateinit var binding: ActivityLoginBinding
+    private var selectedRole = SessionManager.ROLE_PEMILIK
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_login)
+        enableEdgeToEdge()
+        binding = ActivityLoginBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.main.applySystemBarsPadding(includeBottom = true)
         Log.e("onCreate", "LoginActivity dibuat pertama kali")
 
-        session = SessionManager(this)
+        pilihPeran(SessionManager.ROLE_PEMILIK)
+        binding.btnPemilik.setOnClickListener { pilihPeran(SessionManager.ROLE_PEMILIK) }
+        binding.btnPetani.setOnClickListener { pilihPeran(SessionManager.ROLE_PETANI) }
 
-        val btnPetani = findViewById<TextView>(R.id.btnPetani)
-        val btnPekerja = findViewById<TextView>(R.id.btnPekerja)
-
-        btnPetani?.isSelected = true
-        btnPekerja?.isSelected = false
-
-        btnPetani?.setOnClickListener {
-            btnPetani.isSelected = true
-            btnPekerja?.isSelected = false
-            selectedRole = "Petani"
-        }
-        btnPekerja?.setOnClickListener {
-            btnPekerja.isSelected = true
-            btnPetani?.isSelected = false
-            selectedRole = "Pemilik"
+        // "Ingat saya": isi otomatis email terakhir
+        app.session.rememberedEmail?.let {
+            binding.etEmail.setText(it)
+            binding.cbIngat.isChecked = true
         }
 
-        val etPassword = findViewById<EditText>(R.id.etPassword)
-        findViewById<ImageView>(R.id.ivToggle)?.setOnClickListener {
-            passwordVisible = !passwordVisible
-            etPassword?.transformationMethod =
-                if (passwordVisible) HideReturnsTransformationMethod.getInstance()
-                else PasswordTransformationMethod.getInstance()
-            etPassword?.text?.length?.let { len -> etPassword.setSelection(len) }
-        }
-
-        findViewById<Button>(R.id.btnRegisterGmail)?.setOnClickListener {
-            val intent = Intent(this, GmailInputActivity::class.java)
-            startActivity(intent)
-        }
-
-        findViewById<TextView>(R.id.tvDaftar)?.setOnClickListener {
-            val intent = Intent(this, GmailInputActivity::class.java)
-            startActivity(intent)
-        }
-
-        val etEmail = findViewById<EditText>(R.id.etEmail)
-        findViewById<Button>(R.id.btnLogin)?.setOnClickListener {
-            val inputUser = etEmail?.text?.toString().orEmpty().trim()
-            val inputPass = etPassword?.text?.toString().orEmpty()
-
-            if (inputUser.isEmpty() || inputPass.isEmpty()) {
-                ToastHelper.showError(this, "Username/Email dan Password tidak boleh kosong!")
-                showMaterialErrorDialog("Login Gagal", "Username/Email dan Password tidak boleh kosong.")
-                return@setOnClickListener
-            }
-
-            val sharedPref = getSharedPreferences(RegisterActivity.PREF_NAME, MODE_PRIVATE)
-            val savedUsername = sharedPref.getString(RegisterActivity.KEY_USERNAME, null)
-            val savedPassword = sharedPref.getString(RegisterActivity.KEY_PASSWORD, null)
-            val savedEmail = sharedPref.getString(RegisterActivity.KEY_EMAIL, null)
-
-            val isConditionOneValid = (inputUser == inputPass)
-            val isConditionTwoValid = (savedPassword != null && inputPass == savedPassword &&
-                    (inputUser == savedUsername || inputUser == savedEmail))
-            val isDemoValid = inputUser.isNotBlank() && inputPass.isNotBlank()
-
-            if (isConditionOneValid || isConditionTwoValid || isDemoValid) {
-                session.isLogin = true
-                session.username = if (inputUser.contains("@")) inputUser.substringBefore("@") else inputUser
-                session.role = selectedRole
-
-                Log.d("Login", "Berhasil login: $inputUser as $selectedRole")
-                ToastHelper.showSuccess(this, "Login Berhasil! Selamat datang di SawitMON ($selectedRole)")
-
-                val intent = Intent(this, BaseActivity::class.java)
-                startActivity(intent)
-                finish()
-            } else {
-                ToastHelper.showError(this, "Username/Email atau Password tidak sesuai.")
-                showMaterialErrorDialog(
-                    title = "Login Gagal",
-                    message = "Username/Email atau Password tidak sesuai. Silakan periksa kembali data Anda."
-                )
+        if (!SupabaseApiClient.isConfigured) {
+            binding.tvModeInfo.visibility = View.VISIBLE
+            binding.tvModeInfo.text = getString(R.string.login_mode_lokal)
+            // Mode demo: ketuk kotak info untuk mengisi akun demo sesuai hak akses yang dipilih
+            binding.tvModeInfo.setOnClickListener {
+                val pemilik = selectedRole == SessionManager.ROLE_PEMILIK
+                binding.etEmail.setText(if (pemilik) "pemilik@sawitmon.id" else "petani@sawitmon.id")
+                binding.etPassword.setText(if (pemilik) "pemilik123" else "petani123")
             }
         }
 
-        findViewById<TextView>(R.id.tvLupa)?.setOnClickListener {
-            ToastHelper.showInfo(this, "Fitur lupa password segera hadir")
+        binding.btnLogin.setOnClickListener { prosesLogin() }
+        binding.etPassword.setOnEditorActionListener { _, _, _ -> prosesLogin(); true }
+
+        binding.tvDaftar.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+        binding.tvLupa.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.forgot_password)
+                .setMessage(R.string.lupa_password_info)
+                .setPositiveButton(R.string.ok, null)
+                .show()
         }
     }
 
-    private fun showMaterialErrorDialog(title: String, message: String) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(title)
-            .setMessage(message)
-            .setPositiveButton("Coba Lagi") { dialog, _ ->
-                dialog.dismiss()
+    private fun pilihPeran(role: String) {
+        selectedRole = role
+        binding.btnPemilik.isSelected = role == SessionManager.ROLE_PEMILIK
+        binding.btnPetani.isSelected = role == SessionManager.ROLE_PETANI
+    }
+
+    private fun prosesLogin() {
+        val email = binding.etEmail.text?.toString().orEmpty().trim()
+        val password = binding.etPassword.text?.toString().orEmpty()
+
+        // Validasi per field
+        binding.tilEmail.error = when {
+            email.isEmpty() -> getString(R.string.err_email_kosong)
+            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> getString(R.string.err_email_format)
+            else -> null
+        }
+        binding.tilPassword.error = if (password.isEmpty()) getString(R.string.err_password_kosong) else null
+        if (binding.tilEmail.error != null || binding.tilPassword.error != null) return
+
+        setLoading(true)
+        lifecycleScope.launch {
+            val result = app.authRepository.login(email, password, selectedRole)
+            setLoading(false)
+            result.onSuccess {
+                app.session.rememberedEmail = if (binding.cbIngat.isChecked) email else null
+                ToastHelper.showSuccess(this@LoginActivity, getString(R.string.login_berhasil, app.session.nama))
+                // Bersihkan stack agar tombol Back tidak kembali ke halaman login
+                startActivity(
+                    Intent(this@LoginActivity, BaseActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                )
+                finish()
+            }.onFailure { e ->
+                MaterialAlertDialogBuilder(this@LoginActivity)
+                    .setTitle(R.string.login_gagal)
+                    .setMessage(e.message)
+                    .setPositiveButton(R.string.coba_lagi, null)
+                    .show()
             }
-            .setIcon(android.R.drawable.ic_dialog_alert)
-            .show()
+        }
+    }
+
+    private fun setLoading(loading: Boolean) {
+        binding.btnLogin.isEnabled = !loading
+        binding.progressLogin.visibility = if (loading) View.VISIBLE else View.GONE
     }
 
     override fun onStart() {
         super.onStart()
-        Log.e("onStart", "LoginActivity terlihat di layar")
+        Log.e("onStart", "onStart: LoginActivity terlihat di layar")
     }
 
     override fun onDestroy() {

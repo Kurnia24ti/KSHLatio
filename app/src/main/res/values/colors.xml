@@ -13,6 +13,9 @@
     <color name="mint_stroke">#CDEFD9</color>
     <color name="bg_app">#F7F8FA</color>
     <color name="white">#FFFFFF</color>
+    <!-- Permukaan kartu/halaman: putih di mode terang, gelap di mode gelap -->
+    <color name="surface">#FFFFFF</color>
+    <color name="on_primary">#FFFFFF</color>
     <color name="text_dark">#1F2937</color>
     <color name="text_gray">#6B7280</color>
     <color name="stroke">#E5E7EB</color>
@@ -36,4 +39,6 @@
     <color name="border">#E3E8E5</color>
     <color name="input_bg">#F7FAF8</color>
     <color name="google_blue">#4285F4</color>
+    <!-- [P3] contoh warna dari colors.xml -->
+    <color name="abu_gelap">#374151</color>
 </resources>

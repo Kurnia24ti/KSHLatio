@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- [P5] Izin internet untuk WebView, Retrofit (Supabase), dan Glide -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
+        android:name="com.example.KSHLatio.SawitApp"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="true"
         android:theme="@style/Theme.KSHLatio">
 
-        <!-- Splash Screen sebagai LAUNCHER utama -->
+        <!-- [P6] Splash Screen sebagai halaman pertama -->
         <activity
-            android:name="com.example.KSHLatio.ui.auth.SplashActivity"
+            android:name="com.example.KSHLatio.ui.auth.SplashScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,58 +28,32 @@
 
         <activity
             android:name="com.example.KSHLatio.ui.auth.LandingActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
 
         <activity
             android:name="com.example.KSHLatio.ui.auth.LoginActivity"
-            android:exported="true" />
+            android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name="com.example.KSHLatio.ui.pemilik.BaseActivity"
-            android:exported="true" />
+            android:name="com.example.KSHLatio.ui.auth.RegisterActivity"
+            android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.example.KSHLatio.BaseActivity"
+            android:exported="false" />
 
         <activity
             android:name="com.example.KSHLatio.ui.petani.FormPemupukanActivity"
-            android:exported="false" />
+            android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name="com.example.KSHLatio.ui.petani.FormPenyiramanActivity"
-            android:exported="false" />
+            android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name="com.example.KSHLatio.ui.petani.FormPanenActivity"
-            android:exported="false" />
+            android:exported="false" android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name="com.example.KSHLatio.DetailActivity"
-            android:exported="true" />
-
-        <activity
-            android:name="com.example.KSHLatio.ProfileActivity"
-            android:exported="true" />
-
-        <activity
-            android:name="com.example.KSHLatio.GmailInputActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.example.KSHLatio.RegisterActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.example.KSHLatio.RegisterSuccessActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.example.KSHLatio.WebActivity"
-            android:exported="true" />
-
-        <activity
-            android:name="com.example.KSHLatio.DetailSnackActivity"
-            android:exported="true" />
-
-        <!-- Modul Message & Tutorial -->
         <activity
             android:name="com.example.KSHLatio.message.NotifikasiActivity"
             android:exported="false" />
@@ -84,7 +62,18 @@
             android:name="com.example.KSHLatio.message.tutorial.TutorialMessageActivity"
             android:exported="false" />
 
-        <!-- Modul Pertemuan 2 - 13 Activities -->
+        <activity
+            android:name="com.example.KSHLatio.note.NoteActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.KSHLatio.note.NoteFormActivity"
+            android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.example.KSHLatio.home.LabPraktikumActivity"
+            android:exported="false" />
+
         <activity
             android:name="com.example.KSHLatio.home.pertemuan_2.SecondActivity"
             android:exported="false" />
@@ -106,6 +95,10 @@
             android:exported="false" />
 
         <activity
+            android:name="com.example.KSHLatio.home.pertemuan_5.WebViewActivity"
+            android:exported="false" />
+
+        <activity
             android:name="com.example.KSHLatio.home.pertemuan_6.SixthActivity"
             android:exported="false" />
 
@@ -118,7 +111,7 @@
             android:exported="false" />
 
         <activity
-            android:name="com.example.KSHLatio.home.pertemuan_13.NoteFormActivity"
+            android:name="com.example.KSHLatio.home.pertemuan_12.TwelfthActivity"
             android:exported="false" />
 
     </application>

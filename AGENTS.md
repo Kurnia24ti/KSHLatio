@@ -1,3 +1,5 @@
+> Struktur terbaru: lihat README.md (bagian Struktur package) dan AUDIT_MATERI.md.
+
 # AGENTS.md — Aturan & Spesifikasi Arsitektur SawitMON (Kotlin + View System)
 
 ## 0. Konteks Project & Spesifikasi Fitur SawitMON

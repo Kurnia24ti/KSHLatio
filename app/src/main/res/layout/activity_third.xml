@@ -22,6 +22,31 @@
             app:titleTextColor="@color/white" />
     </com.google.android.material.appbar.AppBarLayout>
 
+    <!-- [P3] Resource: gambar drawable, custom font, strings.xml, colors.xml -->
+    <ImageView
+        android:id="@+id/ivVerif"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginTop="24dp"
+        android:src="@drawable/ic_sawitmon_circle"
+        android:contentDescription="@string/brand_name"
+        app:layout_constraintTop_toBottomOf="@id/appBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/textVerif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/poppins_bold"
+        android:text="@string/verif"
+        android:textColor="@color/abu_gelap"
+        android:textSize="25sp"
+        app:layout_constraintTop_toBottomOf="@id/ivVerif"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <EditText
         android:id="@+id/inputNoTujuan"
         android:layout_width="match_parent"
@@ -32,7 +57,7 @@
         android:inputType="phone"
         android:paddingHorizontal="16dp"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/appBar"
+        app:layout_constraintTop_toBottomOf="@id/textVerif"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

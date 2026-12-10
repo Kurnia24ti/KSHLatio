@@ -61,7 +61,8 @@ class HarvestChartView @JvmOverloads constructor(
 
         val labelH = 22f * d
         val chartH = height - labelH
-        val maxValue = data.maxOf { it.second }
+        // Hindari pembagian dengan nol saat belum ada data panen
+        val maxValue = data.maxOf { it.second }.coerceAtLeast(1f)
         val slot = width.toFloat() / data.size
         val barW = slot * 0.42f
 
@@ -76,7 +77,7 @@ class HarvestChartView @JvmOverloads constructor(
 
         data.forEachIndexed { i, (label, value) ->
             val cx = slot * i + slot / 2f
-            val h = chartH * 0.88f * (value / maxValue)
+            val h = (chartH * 0.88f * (value / maxValue)).coerceAtLeast(if (value > 0f) 4f * d else 0f)
             val top = chartH - h
             xs[i] = cx
             ys[i] = top
@@ -89,7 +90,8 @@ class HarvestChartView @JvmOverloads constructor(
             canvas.drawText(label, cx, height - 5f * d, if (isLast) activeTextPaint else textPaint)
         }
 
-        // garis tren halus (kurva bezier)
+        // garis tren halus (kurva bezier), hanya jika ada lebih dari satu titik
+        if (data.size < 2) return
         val path = Path()
         path.moveTo(xs[0], ys[0])
         for (i in 1 until data.size) {

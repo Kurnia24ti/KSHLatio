@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pusat Bantuan SawitMON</title>
+<style>
+  :root { --hijau:#16A34A; --gelap:#0B3D2E; --abu:#6B7280; --mint:#E8F8EF; }
+  body { font-family: sans-serif; margin:0; color:#1F2937; background:#F7F8FA; line-height:1.55; }
+  header { background:var(--gelap); color:#fff; padding:24px 20px; }
+  header h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; color:#CDEFD9; font-size:14px; }
+  main { padding:16px; }
+  section { background:#fff; border:1px solid #E5E7EB; border-radius:16px; padding:16px; margin-bottom:12px; }
+  h2 { font-size:16px; color:var(--gelap); margin:0 0 8px; }
+  ol, ul { padding-left:20px; margin:0; }
+  li { margin-bottom:6px; font-size:14px; }
+  .tag { display:inline-block; background:var(--mint); color:var(--hijau); font-weight:bold;
+         font-size:12px; padding:2px 10px; border-radius:999px; margin-bottom:8px; }
+  details { border-top:1px solid #E5E7EB; padding:10px 0; font-size:14px; }
+  summary { font-weight:bold; cursor:pointer; }
+  footer { text-align:center; color:var(--abu); font-size:12px; padding:8px 0 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pusat Bantuan SawitMON</h1>
+  <p>Panduan singkat memakai aplikasi pemantauan perawatan kebun sawit.</p>
+</header>
+<main>
+  <section>
+    <span class="tag">Petani</span>
+    <h2>Mencatat perawatan dari kebun</h2>
+    <ol>
+      <li>Masuk dengan hak akses <b>Petani</b>.</li>
+      <li>Di Dashboard, tekan <b>Pemupukan</b>, <b>Penyiraman</b>, atau <b>Panen</b>.</li>
+      <li>Isi semua kolom, pilih tanggal dan blok kebun, lalu tekan <b>Simpan</b>.</li>
+      <li>Tunggu pesan <b>"Data berhasil disimpan"</b>. Jika muncul "Gagal menyimpan", periksa sinyal lalu coba lagi.</li>
+    </ol>
+  </section>
+  <section>
+    <span class="tag">Pemilik</span>
+    <h2>Memantau kebun</h2>
+    <ul>
+      <li><b>Dashboard</b>: total panen bulan ini, jumlah aktivitas, dan update terakhir.</li>
+      <li><b>Grafik Hasil Panen</b>: tren panen 3, 6, atau 12 bulan.</li>
+      <li><b>Aktivitas</b>: grafik frekuensi perawatan dan riwayat lengkap.</li>
+      <li>Saring riwayat dengan chip <b>Pemupukan / Penyiraman / Panen</b> dan tombol periode tanggal.</li>
+      <li><b>Kebun</b>: kelola blok kebun (luas dan jumlah pohon).</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Pertanyaan umum</h2>
+    <details><summary>Saya lupa password.</summary>Hubungi pemilik kebun atau admin untuk membuat ulang akun Anda.</details>
+    <details><summary>Data tidak muncul di HP pemilik.</summary>Tarik layar ke bawah untuk memuat ulang. Pastikan HP petani dan pemilik terhubung ke internet.</details>
+    <details><summary>Apakah perlu sensor atau alat khusus?</summary>Tidak. SawitMON cukup memakai smartphone Android dan koneksi internet.</details>
+    <details><summary>Bagaimana cara keluar dengan aman?</summary>Buka menu Akun lalu tekan Logout. Sesi dan data sementara di HP akan dihapus.</details>
+  </section>
+</main>
+<footer>SawitMON v1.0 · Kebun Ibu Santi, Desa Sibabat, Indragiri Hulu</footer>
+</body>
+</html>

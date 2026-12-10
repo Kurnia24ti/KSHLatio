@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_masuk" android:title="@string/menu_masuk" />
+    <item android:id="@+id/action_daftar" android:title="@string/register_now" />
+    <item android:id="@+id/action_bantuan" android:title="@string/akun_help" />
+</menu>
