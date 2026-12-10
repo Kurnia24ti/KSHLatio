@@ -22,11 +22,6 @@ import kotlinx.coroutines.coroutineScope
 import retrofit2.HttpException
 import java.time.OffsetDateTime
 
-/**
- * Sumber data kebun SawitMON (KF103 - KF110).
- * - Mode Supabase: tulis ke server lewat Retrofit, lalu simpan juga ke Room (cache offline).
- * - Mode lokal   : Room adalah sumber data utama.
- */
 class SawitRepository(
     private val db: AppDatabase,
     private val session: SessionManager

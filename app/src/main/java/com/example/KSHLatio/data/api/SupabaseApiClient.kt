@@ -76,7 +76,6 @@ object SupabaseApiClient {
         return builder.build()
     }
 
-    /** Saat server membalas 401 (token kedaluwarsa), minta token baru lalu ulangi request. */
     private class TokenAuthenticator : Authenticator {
         override fun authenticate(route: Route?, response: Response): Request? {
             if (!::session.isInitialized) return null
