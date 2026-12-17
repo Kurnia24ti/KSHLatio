@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lab Praktikum: akses latihan modul Pertemuan 2 - 13 ([P9] GridLayout 2 kolom) -->
+<!-- Lab Praktikum: akses latihan modul Pertemuan 2 - 14 ([P9] GridLayout 2 kolom) -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -180,6 +180,20 @@
                 android:layout_height="wrap_content"
                 android:minHeight="64dp"
                 android:text="P13 · Room Database (Note)"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_dark"
+                android:textSize="12sp"
+                app:cornerRadius="14dp"
+                app:layout_columnWeight="1"
+                app:strokeColor="@color/mint_stroke" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToFourteenth"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:text="P14 · Camera, QR Code &amp; Scan"
                 android:textAllCaps="false"
                 android:textColor="@color/primary_dark"
                 android:textSize="12sp"

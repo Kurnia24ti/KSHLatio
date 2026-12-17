@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.KSHLatio.home.pertemuan_10.TenthActivity
 import com.example.KSHLatio.home.pertemuan_12.TwelfthActivity
+import com.example.KSHLatio.home.pertemuan_14.FourteenthActivity
 import com.example.KSHLatio.home.pertemuan_2.SecondActivity
 import com.example.KSHLatio.home.pertemuan_3.ThirdActivity
 import com.example.KSHLatio.home.pertemuan_4.FourthActivity
@@ -23,7 +24,7 @@ import com.example.KSHLatio.util.applySystemBarsPadding
 import com.example.ksh_latio.R
 import com.example.ksh_latio.databinding.ActivityLabPraktikumBinding
 
-/** Lab Praktikum: kumpulan latihan modul mata kuliah Pemrograman Mobile (P2 - P13). */
+/** Lab Praktikum: kumpulan latihan modul mata kuliah Pemrograman Mobile (P2 - P14). */
 class LabPraktikumActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLabPraktikumBinding
@@ -54,10 +55,11 @@ class LabPraktikumActivity : AppCompatActivity() {
         binding.btnToTutorial.setOnClickListener { buka(TutorialMessageActivity::class.java) }
         binding.btnToTwelfth.setOnClickListener { buka(TwelfthActivity::class.java) }
         binding.btnToThirteenth.setOnClickListener { buka(NoteActivity::class.java) }
+        binding.btnToFourteenth.setOnClickListener { buka(FourteenthActivity::class.java) }
         // [P4] Kirim data antar Activity dengan putExtra()
         binding.btnToFourth.setOnClickListener {
             val intent = Intent(this, FourthActivity::class.java)
-            intent.putExtra("name", "Politeknik Caltex Riau")
+            intent.putExtra("name", "Politeknik Caltex Rumbai")
             intent.putExtra("from", "Rumbai")
             intent.putExtra("age", 25)
             startActivity(intent)

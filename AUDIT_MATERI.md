@@ -1,4 +1,4 @@
-# Audit Materi Pemrograman Mobile (P2 - P13) pada SawitMON
+# Audit Materi Pemrograman Mobile (P2 - P14) pada SawitMON
 
 Diperiksa ulang terhadap modul di `MOBILE-MATERIAL` dan dibuktikan dengan build sukses + uji jalan di emulator.
 
@@ -15,7 +15,6 @@ Diperiksa ulang terhadap modul di `MOBILE-MATERIAL` dan dibuktikan dengan build 
 | P11 | TabLayout + ViewPager2, RecyclerView, Onboarding + DotsIndicator | RecyclerView riwayat & blok; onboarding Panduan Penggunaan (`Tutorial1/2/3Fragment`, `tutorialMessageViewPager`, `dot_indicator`) | `TenthActivity` (`tab_layout`, `view_pager`, badge, `rvProducts` 50 produk) |
 | P12 | REST API, BaaS Supabase, Retrofit | **Seluruh data SawitMON** lewat Retrofit ke Supabase (`SupabaseApiService/Client`, schema `mobile`, Accept/Content-Profile) | `TwelfthActivity`: `CatFactApiService/Client`, `PhotoApiService/Client`, `tvCatFact`, `btnRefresh`, `rvGallery`, `PhotoAdapter`, `item_photo` |
 | P13 | Room (Entity, DAO, Database, coroutine), FAB, delete | Room = penyimpanan mode lokal & cache offline (pemupukan, penyiraman, panen, blok, users); Catatan Kebun | `note/NoteFragment` (`rvNotes`, `fabAddNote`), `NoteFormActivity` (`btnSaveNote`), `NoteAdapter` (`btnDelete`) |
+| P14 | Camera Capture, Generate QR Code ZXing, Scan QR ML Kit + CameraX | Fitur Ambil Foto Perawatan Kebun, Generate QR Code & Scan QR Code | `pertemuan_14/FourteenthActivity` (`tab_layout`, `view_pager`), `TabCaptureFragment` (`btnCapture`, `ivCapturedImage`), `TabQrcodeFragment` (`edtQrInput`, `btnGenerate`, `ivQrCode`), `TabScanFragment` (`previewView`, `tvScanResult`, `scan_border`) |
 
 \* Modul P8-P9 = materi Material Components yang ada di file modul Pertemuan 10.
-
-Catatan: compiler Room memakai **KSP 2.3.10 + Room 2.8.4** (versi yang kompatibel dengan Kotlin bawaan AGP 9).
