@@ -20,6 +20,18 @@ Sekaligus menerapkan seluruh materi praktikum Pemrograman Mobile Pertemuan 2 - 1
 | KF110 | Riwayat + filter jenis & periode tanggal | Pemilik (petani: miliknya) | `aktivitas/AktivitasFragment` |
 | Bab 7 | Data blok kebun (luas, pohon) | Pemilik kelola, petani lihat | `kebun/KebunFragment` |
 
+## Fitur tambahan Project Akhir
+
+| Fitur | Komponen | Lokasi di aplikasi |
+|---|---|---|
+| Detail Blok | RecyclerView, putExtra, CardView | `kebun/DetailBlokActivity` |
+| QR Code Blok dan Scan QR | ZXing, CameraX, ML Kit | `qr/QrBlokActivity`, `qr/ScanBlokActivity` |
+| Galeri dan Detail Foto | GridView, Glide, kamera, FileProvider | `galeri/` |
+| Laporan Kebun (pemilik) | TabLayout, ViewPager2, ChipGroup, ViewModel + StateFlow | `laporan/` |
+| Edit Profil | TextInputLayout, Retrofit | `akun/EditProfilActivity` |
+
+Total 24 halaman di luar Lab Praktikum. Pemetaan Pertemuan X ke halaman Y ada di `docs/Diagram_SawitMON.tldr` (buka di tldraw.com).
+
 ## Penyimpanan data
 
 - **Mode lokal** (default, tanpa setup): data di Room. Akun demo:
