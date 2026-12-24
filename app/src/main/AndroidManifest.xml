@@ -105,6 +105,10 @@
             android:exported="false" />
 
         <activity
+            android:name="com.example.KSHLatio.laporan.LaporanActivity"
+            android:exported="false" />
+
+        <activity
             android:name="com.example.KSHLatio.home.LabPraktikumActivity"
             android:exported="false" />
 
