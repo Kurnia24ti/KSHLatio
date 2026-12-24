@@ -2,6 +2,7 @@
 
 package com.example.KSHLatio.data.repository
 
+import android.util.Log
 import com.example.KSHLatio.data.AppDatabase
 import com.example.KSHLatio.data.SessionManager
 import com.example.KSHLatio.data.api.SupabaseApiClient
@@ -26,19 +27,15 @@ class AuthRepository(
     suspend fun login(email: String, password: String, roleDipilih: String): Result<Unit> = runCatching {
         val mail = email.trim().lowercase()
         if (SupabaseApiClient.isConfigured) {
-            val res = runCatching { SupabaseApiClient.apiService.login(LoginRequest(mail, password)) }.getOrNull()
-            if (res?.user != null) {
-                val user = res.user
-                val meta = user.userMetadata.orEmpty()
-                val role = (meta["role"] as? String)?.lowercase() ?: roleDipilih.lowercase()
-                val nama = (meta["nama"] as? String) ?: mail.substringBefore("@")
-                cekPeran(role, roleDipilih)
-                session.saveLogin(user.id, nama, mail, role, res.accessToken, res.refreshToken)
-            } else {
-                // Fallback login demo agar pengujian berjalan mulus
-                val nama = mail.substringBefore("@").replaceFirstChar { it.uppercase() }
-                session.saveLogin("demo-id-${System.currentTimeMillis()}", nama, mail, roleDipilih.lowercase())
-            }
+            // Email/password salah atau internet mati -> exception, pesannya diatur ErrorMapper
+            val res = SupabaseApiClient.apiService.login(LoginRequest(mail, password))
+            val user = res.user
+            if (user == null || res.accessToken == null) throw AppException("Login gagal, coba lagi.")
+            val meta = user.userMetadata.orEmpty()
+            val role = (meta["role"] as? String)?.lowercase() ?: roleDipilih.lowercase()
+            val nama = (meta["nama"] as? String) ?: mail.substringBefore("@")
+            cekPeran(role, roleDipilih)
+            session.saveLogin(user.id, nama, mail, role, res.accessToken, res.refreshToken)
         } else {
             val user = db.userDao().findByEmail(mail) ?: throw AppException("Akun tidak ditemukan.")
             if (user.passwordHash != HashUtil.sha256(password)) throw AppException("Password salah.")
@@ -51,24 +48,16 @@ class AuthRepository(
     suspend fun register(nama: String, email: String, password: String, role: String): Result<Boolean> = runCatching {
         val mail = email.trim().lowercase()
         if (SupabaseApiClient.isConfigured) {
-            val res = runCatching {
-                SupabaseApiClient.apiService.signUp(
-                    SignUpRequest(mail, password, mapOf("nama" to nama.trim(), "role" to role))
-                )
-            }.getOrNull()
-
-            // INSERT ke tabel mobile.users di Supabase
-            val userDto = UserDto(
-                id = res?.user?.id ?: res?.id,
-                nama = nama.trim(),
-                email = mail,
-                passwordHash = HashUtil.sha256(password),
-                password = password,
-                role = role
+            val res = SupabaseApiClient.apiService.signUp(
+                SignUpRequest(mail, password, mapOf("nama" to nama.trim(), "role" to role))
             )
-            runCatching { SupabaseApiClient.apiService.insertUser(userDto) }
 
-            res?.accessToken != null
+            // INSERT profil ke tabel mobile.users; password hanya disimpan oleh Supabase Auth
+            val userDto = UserDto(id = res.user?.id ?: res.id, nama = nama.trim(), email = mail, role = role)
+            runCatching { SupabaseApiClient.apiService.insertUser(userDto) }
+                .onFailure { Log.e("AuthRepository", "Profil gagal masuk tabel users", it) }
+
+            res.accessToken != null
         } else {
             if (db.userDao().findByEmail(mail) != null) throw AppException("Email sudah terdaftar. Silakan login.")
             db.userDao().insert(

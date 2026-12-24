@@ -27,6 +27,8 @@ class SawitApp : Application() {
             session.clearSession()
             session.modeData = mode
         }
+        // Sesi Supabase yang sah selalu punya token; tanpa token wajib login ulang
+        if (SupabaseApiClient.isConfigured && session.isLogin && session.accessToken == null) session.clearSession()
         // [P6] Terapkan preferensi tema yang tersimpan
         AppCompatDelegate.setDefaultNightMode(
             if (session.isDarkMode) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO

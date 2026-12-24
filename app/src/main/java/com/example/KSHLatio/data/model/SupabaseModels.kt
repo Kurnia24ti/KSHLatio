@@ -47,8 +47,6 @@ data class UserDto(
     val id: String? = null,
     val nama: String,
     val email: String,
-    @SerializedName("password_hash") val passwordHash: String? = null,
-    val password: String? = null,
     val role: String,
     @SerializedName("created_at") val createdAt: String? = null
 )
