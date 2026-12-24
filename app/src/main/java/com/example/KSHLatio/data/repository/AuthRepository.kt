@@ -8,6 +8,7 @@ import com.example.KSHLatio.data.api.SupabaseApiClient
 import com.example.KSHLatio.data.entity.UserEntity
 import com.example.KSHLatio.data.model.LoginRequest
 import com.example.KSHLatio.data.model.SignUpRequest
+import com.example.KSHLatio.data.model.UpdateUserRequest
 import com.example.KSHLatio.data.model.UserDto
 import com.example.KSHLatio.util.AppException
 import com.example.KSHLatio.util.ErrorMapper
@@ -75,6 +76,18 @@ class AuthRepository(
             )
             true
         }
+    }.mapError()
+
+    /** Ubah nama profil di server (jika login lewat Supabase) atau di Room, lalu di sesi. */
+    suspend fun ubahNama(nama: String): Result<Unit> = runCatching {
+        if (SupabaseApiClient.isConfigured) {
+            if (session.accessToken != null) {
+                SupabaseApiClient.apiService.updateUser(UpdateUserRequest(mapOf("nama" to nama)))
+            }
+        } else {
+            db.userDao().updateNama(session.email, nama)
+        }
+        session.updateNama(nama)
     }.mapError()
 
     /** KnF10: sesi diakhiri dengan aman, cache data server ikut dihapus dari HP. */

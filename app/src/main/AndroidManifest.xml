@@ -109,6 +109,10 @@
             android:exported="false" />
 
         <activity
+            android:name="com.example.KSHLatio.akun.EditProfilActivity"
+            android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name="com.example.KSHLatio.home.LabPraktikumActivity"
             android:exported="false" />
 

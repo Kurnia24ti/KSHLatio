@@ -30,6 +30,7 @@ class AkunFragment : Fragment() {
 
     private var _binding: FragmentAkunBinding? = null
     private val binding get() = _binding!!
+    private var header: ViewAkunHeaderBinding? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentAkunBinding.inflate(inflater, container, false)
@@ -47,10 +48,10 @@ class AkunFragment : Fragment() {
 
         val session = requireContext().app.session
         val header = ViewAkunHeaderBinding.inflate(layoutInflater, binding.listViewItems, false)
-        header.tvAvatar.text = session.nama.initials()
-        header.tvNama.text = session.nama
+        this.header = header
         header.tvEmail.text = session.email
         header.tvRole.text = getString(if (session.isPemilik) R.string.role_pemilik_kebun else R.string.role_petani_kebun)
+        header.cardProfil.setOnClickListener { bukaEditProfil() }
         header.tvModeData.text = getString(
             if (SupabaseApiClient.isConfigured) R.string.mode_supabase else R.string.mode_lokal
         )
@@ -72,6 +73,7 @@ class AkunFragment : Fragment() {
 
         // [P10] SimpleAdapter dengan android.R.layout.simple_list_item_2 (title + desc)
         val dataListWithDesc = listOf(
+            mapOf("title" to getString(R.string.edit_profil), "desc" to getString(R.string.menu_edit_profil_desc)),
             mapOf("title" to getString(R.string.notifikasi), "desc" to getString(R.string.menu_notif_desc)),
             mapOf("title" to getString(R.string.panduan), "desc" to getString(R.string.menu_panduan_desc)),
             mapOf("title" to getString(R.string.akun_help), "desc" to getString(R.string.menu_bantuan_desc)),
@@ -91,6 +93,7 @@ class AkunFragment : Fragment() {
             @Suppress("UNCHECKED_CAST")
             val selected = parent.getItemAtPosition(position) as? Map<String, String> ?: return@setOnItemClickListener
             when (selected["title"]) {
+                getString(R.string.edit_profil) -> bukaEditProfil()
                 getString(R.string.notifikasi) ->
                     startActivity(Intent(requireContext(), NotifikasiActivity::class.java))
                 getString(R.string.panduan) ->
@@ -107,6 +110,16 @@ class AkunFragment : Fragment() {
         }
     }
 
+    private fun bukaEditProfil() = startActivity(Intent(requireContext(), EditProfilActivity::class.java))
+
+    override fun onResume() {
+        super.onResume()
+        // Nama langsung diperbarui setelah kembali dari Edit Profil
+        val nama = requireContext().app.session.nama
+        header?.tvNama?.text = nama
+        header?.tvAvatar?.text = nama.initials()
+    }
+
     private fun tampilkanTentang() {
         MaterialAlertDialogBuilder(requireContext())
             .setIcon(R.drawable.ic_eco)
@@ -118,6 +131,7 @@ class AkunFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        header = null
         _binding = null
     }
 }

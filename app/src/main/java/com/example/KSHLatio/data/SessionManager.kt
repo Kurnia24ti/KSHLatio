@@ -56,6 +56,8 @@ class SessionManager(context: Context) {
         putString(KEY_REFRESH_TOKEN, refreshToken)
     }
 
+    fun updateNama(nama: String) = pref.edit { putString(KEY_NAMA, nama) }
+
     /** KF102/KnF10: hapus seluruh data sesi, tetapi pertahankan preferensi tema & email yang diingat. */
     fun clearSession() = pref.edit {
         remove(KEY_IS_LOGIN); remove(KEY_USER_ID); remove(KEY_NAMA); remove(KEY_EMAIL)

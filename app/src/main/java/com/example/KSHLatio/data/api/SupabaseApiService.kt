@@ -3,6 +3,7 @@
 package com.example.KSHLatio.data.api
 
 import com.example.KSHLatio.data.model.AuthResponse
+import com.example.KSHLatio.data.model.AuthUser
 import com.example.KSHLatio.data.model.KebunDto
 import com.example.KSHLatio.data.model.LoginRequest
 import com.example.KSHLatio.data.model.PanenDto
@@ -10,6 +11,7 @@ import com.example.KSHLatio.data.model.PemupukanDto
 import com.example.KSHLatio.data.model.PenyiramanDto
 import com.example.KSHLatio.data.model.RefreshRequest
 import com.example.KSHLatio.data.model.SignUpRequest
+import com.example.KSHLatio.data.model.UpdateUserRequest
 import com.example.KSHLatio.data.model.UserDto
 import retrofit2.Call
 import retrofit2.Response
@@ -19,6 +21,7 @@ import retrofit2.http.GET
 import retrofit2.http.Headers
 import retrofit2.http.PATCH
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Query
 
 /**
@@ -37,6 +40,9 @@ interface SupabaseApiService {
 
     @POST("auth/v1/token?grant_type=refresh_token")
     fun refreshToken(@Body body: RefreshRequest): Call<AuthResponse>
+
+    @PUT("auth/v1/user")
+    suspend fun updateUser(@Body body: UpdateUserRequest): AuthUser
 
     @POST("auth/v1/logout")
     suspend fun logout(): Response<Unit>

@@ -13,6 +13,9 @@ interface UserDao {
     @Query("SELECT * FROM users WHERE email = :email LIMIT 1")
     suspend fun findByEmail(email: String): UserEntity?
 
+    @Query("UPDATE users SET nama = :nama WHERE email = :email")
+    suspend fun updateNama(email: String, nama: String)
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(user: UserEntity): Long
 }

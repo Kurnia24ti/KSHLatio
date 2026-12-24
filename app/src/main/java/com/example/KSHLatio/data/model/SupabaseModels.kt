@@ -16,6 +16,9 @@ data class SignUpRequest(
     val data: Map<String, String>
 )
 
+/** Ubah user_metadata (nama) akun yang sedang login. */
+data class UpdateUserRequest(val data: Map<String, String>)
+
 data class RefreshRequest(@SerializedName("refresh_token") val refreshToken: String)
 
 data class AuthResponse(
