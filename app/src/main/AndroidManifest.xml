@@ -93,6 +93,10 @@
             android:exported="false" />
 
         <activity
+            android:name="com.example.KSHLatio.qr.ScanBlokActivity"
+            android:exported="false" />
+
+        <activity
             android:name="com.example.KSHLatio.galeri.GaleriKebunActivity"
             android:exported="false" />
 
