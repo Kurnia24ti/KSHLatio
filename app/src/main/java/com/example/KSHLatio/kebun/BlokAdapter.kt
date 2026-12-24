@@ -21,7 +21,8 @@ data class BlokRingkas(
 /** [P11] RecyclerView Adapter daftar blok kebun. */
 class BlokAdapter(
     private val bisaKelola: Boolean,
-    private val onKelola: (BlokKebunEntity) -> Unit
+    private val onKelola: (BlokKebunEntity) -> Unit,
+    private val onBuka: (BlokKebunEntity) -> Unit
 ) : RecyclerView.Adapter<BlokAdapter.BlokViewHolder>() {
 
     private val items = mutableListOf<BlokRingkas>()
@@ -49,6 +50,7 @@ class BlokAdapter(
             tvTerakhirBlok.text = item.terakhir?.let { ctx.getString(R.string.terakhir_x, it) }
                 ?: ctx.getString(R.string.belum_ada_aktivitas_blok)
             ivMore.visibility = if (bisaKelola) View.VISIBLE else View.GONE
+            root.setOnClickListener { onBuka(item.blok) }
             ivMore.setOnClickListener { onKelola(item.blok) }
         }
     }

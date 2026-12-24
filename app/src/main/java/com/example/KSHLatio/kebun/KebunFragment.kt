@@ -17,8 +17,11 @@ import com.example.KSHLatio.app
 import com.example.KSHLatio.data.api.SupabaseApiClient
 import com.example.KSHLatio.data.entity.BlokKebunEntity
 import com.example.KSHLatio.data.repository.SawitRepository
+import com.example.KSHLatio.galeri.GaleriKebunActivity
+import com.example.KSHLatio.laporan.LaporanActivity
 import com.example.KSHLatio.message.NotifikasiActivity
 import com.example.KSHLatio.note.NoteActivity
+import com.example.KSHLatio.qr.ScanBlokActivity
 import com.example.KSHLatio.util.Format
 import com.example.KSHLatio.util.ToastHelper
 import com.example.KSHLatio.util.addKebunStat
@@ -59,7 +62,16 @@ class KebunFragment : Fragment() {
             startActivity(Intent(requireContext(), NotifikasiActivity::class.java))
         }
 
-        adapter = BlokAdapter(bisaKelola = isPemilik) { blok -> kelolaBlok(blok) }
+        adapter = BlokAdapter(
+            bisaKelola = isPemilik,
+            onKelola = { blok -> kelolaBlok(blok) },
+            onBuka = { blok ->
+                startActivity(
+                    Intent(requireContext(), DetailBlokActivity::class.java)
+                        .putExtra(DetailBlokActivity.EXTRA_BLOK, blok.nama)
+                )
+            }
+        )
         binding.rvBlok.layoutManager = LinearLayoutManager(requireContext())
         binding.rvBlok.adapter = adapter
 
@@ -67,6 +79,18 @@ class KebunFragment : Fragment() {
         binding.btnTambahBlok.setOnClickListener { formBlok(null) }
         binding.cardCatatan.setOnClickListener {
             startActivity(Intent(requireContext(), NoteActivity::class.java))
+        }
+
+        binding.btnGaleri.setOnClickListener {
+            startActivity(Intent(requireContext(), GaleriKebunActivity::class.java))
+        }
+        binding.btnScanBlok.setOnClickListener {
+            startActivity(Intent(requireContext(), ScanBlokActivity::class.java))
+        }
+        // Laporan kinerja kebun hanya untuk pemilik, sama seperti dashboard
+        binding.btnLaporan.visibility = if (isPemilik) View.VISIBLE else View.GONE
+        binding.btnLaporan.setOnClickListener {
+            startActivity(Intent(requireContext(), LaporanActivity::class.java))
         }
 
         binding.swipeRefresh.setColorSchemeResources(R.color.primary)

@@ -135,6 +135,52 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- [P14] Galeri foto, scan QR blok, dan laporan -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGaleri"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1"
+                        android:text="@string/galeri_kebun"
+                        android:textColor="@color/primary"
+                        app:icon="@drawable/ic_photo_camera"
+                        app:iconTint="@color/primary"
+                        app:strokeColor="@color/mint_stroke" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnScanBlok"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1"
+                        android:text="@string/scan_qr"
+                        android:textColor="@color/primary"
+                        app:icon="@drawable/ic_qr_code"
+                        app:iconTint="@color/primary"
+                        app:strokeColor="@color/mint_stroke" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLaporan"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:text="@string/laporan_kebun"
+                    android:textColor="@color/primary"
+                    app:icon="@drawable/ic_bar_chart"
+                    app:iconTint="@color/primary"
+                    app:strokeColor="@color/mint_stroke" />
+
                 <!-- Daftar blok -->
                 <LinearLayout
                     android:layout_width="match_parent"
