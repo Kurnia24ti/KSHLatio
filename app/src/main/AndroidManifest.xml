@@ -85,6 +85,14 @@
             android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name="com.example.KSHLatio.galeri.GaleriKebunActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.KSHLatio.galeri.DetailFotoActivity"
+            android:exported="false" />
+
+        <activity
             android:name="com.example.KSHLatio.home.LabPraktikumActivity"
             android:exported="false" />
 
